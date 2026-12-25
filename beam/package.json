@@ -1,0 +1,19 @@
+{
+  "name": "beam-lan-transfer",
+  "version": "1.0.0",
+  "description": "Apple Liquid Glass style local LAN file, photo, and text transfer web app",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "start:auto-exit": "node server.mjs --auto-exit",
+    "install:mac": "bash scripts/install-mac-app.sh"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

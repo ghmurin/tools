@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Beam" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <title>Beam — 局域网传输助手</title>
+  <style>
+    :root {
+      /* Apple Liquid Glass — Light Mode */
+      --bg-canvas: #E9EFF8;
+      --glass-panel: rgba(255, 255, 255, 0.54);
+      --glass-panel-strong: rgba(255, 255, 255, 0.72);
+      --glass-card: rgba(255, 255, 255, 0.68);
+      --glass-pill: rgba(255, 255, 255, 0.58);
+      --glass-hover: rgba(255, 255, 255, 0.82);
+      --glass-active: rgba(255, 255, 255, 0.92);
+
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-border-subtle: rgba(15, 23, 42, 0.06);
+      --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(255, 255, 255, 0.28);
+      --glass-shadow: 0 12px 36px -10px rgba(31, 45, 77, 0.12), 0 2px 8px rgba(31, 45, 77, 0.04);
+      --glass-shadow-sm: 0 6px 20px -6px rgba(31, 45, 77, 0.10), 0 1px 3px rgba(31, 45, 77, 0.04);
+      --glass-shadow-dock: 0 20px 48px -12px rgba(22, 42, 82, 0.18), 0 4px 12px rgba(22, 42, 82, 0.06);
+
+      --text-primary: #1C1C1E;
+      --text-secondary: rgba(28, 28, 30, 0.66);
+      --text-tertiary: rgba(28, 28, 30, 0.42);
+
+      --ios-blue: #007AFF;
+      --ios-blue-grad: linear-gradient(180deg, rgba(24, 144, 255, 0.92) 0%, rgba(0, 122, 255, 0.96) 100%);
+      --ios-blue-soft: rgba(0, 122, 255, 0.12);
+      --ios-blue-glow: 0 10px 26px -8px rgba(0, 122, 255, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.42);
+      --ios-green: #28CD41;
+      --ios-green-soft: rgba(40, 205, 65, 0.15);
+      --ios-red: #FF3B30;
+
+      --bubble-peer-bg: rgba(255, 255, 255, 0.76);
+      --bubble-peer-text: #1C1C1E;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #090D16;
+      --glass-panel: rgba(28, 33, 46, 0.52);
+      --glass-panel-strong: rgba(34, 40, 56, 0.68);
+      --glass-card: rgba(34, 40, 56, 0.58);
+      --glass-pill: rgba(42, 49, 68, 0.55);
+      --glass-hover: rgba(58, 67, 90, 0.64);
+      --glass-active: rgba(255, 255, 255, 0.14);
+
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-border-subtle: rgba(255, 255, 255, 0.08);
+      --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.22), inset 0 -1px 1px rgba(255, 255, 255, 0.04);
+      --glass-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.25);
+      --glass-shadow-sm: 0 10px 26px -8px rgba(0, 0, 0, 0.45);
+      --glass-shadow-dock: 0 22px 54px -12px rgba(0, 0, 0, 0.68);
+
+      --text-primary: rgba(255, 255, 255, 0.94);
+      --text-secondary: rgba(235, 240, 255, 0.66);
+      --text-tertiary: rgba(235, 240, 255, 0.42);
+
+      --ios-blue: #0A84FF;
+      --ios-blue-grad: linear-gradient(180deg, rgba(30, 148, 255, 0.92) 0%, rgba(10, 122, 255, 0.96) 100%);
+      --ios-blue-soft: rgba(10, 132, 255, 0.20);
+      --ios-blue-glow: 0 10px 28px -8px rgba(10, 132, 255, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      --ios-green: #32D74B;
+      --ios-green-soft: rgba(50, 215, 75, 0.18);
+      --ios-red: #FF453A;
+
+      --bubble-peer-bg: rgba(44, 51, 68, 0.68);
+      --bubble-peer-text: rgba(255, 255, 255, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow: hidden;
+    }
+
+    .wallpaper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(58% 58% at 14% 12%, rgba(125, 196, 255, 0.58) 0%, transparent 70%),
+        radial-gradient(52% 56% at 86% 18%, rgba(196, 181, 253, 0.48) 0%, transparent 72%),
+        radial-gradient(56% 52% at 72% 88%, rgba(134, 239, 212, 0.42) 0%, transparent 70%),
+        radial-gradient(50% 50% at 22% 84%, rgba(253, 213, 182, 0.36) 0%, transparent 72%),
+        linear-gradient(155deg, #EEF4FC 0%, #E5ECF7 52%, #EAEBF6 100%);
+      transition: background 0.4s ease;
+    }
+
+    [data-theme="dark"] .wallpaper {
+      background:
+        radial-gradient(56% 54% at 14% 10%, rgba(14, 108, 235, 0.34) 0%, transparent 70%),
+        radial-gradient(50% 52% at 88% 16%, rgba(124, 58, 237, 0.28) 0%, transparent 72%),
+        radial-gradient(52% 50% at 76% 88%, rgba(16, 185, 129, 0.20) 0%, transparent 70%),
+        radial-gradient(46% 46% at 18% 86%, rgba(56, 189, 248, 0.16) 0%, transparent 72%),
+        linear-gradient(160deg, #070B14 0%, #0D1322 54%, #0B101C 100%);
+    }
+
+    .glass {
+      background: var(--glass-panel);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+    }
+
+    .glass-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm), var(--glass-highlight);
+    }
+
+    /* ================= LAYOUT ================= */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 264px 1fr;
+      gap: 16px;
+      padding: 16px;
+      height: 100dvh;
+      width: 100%;
+    }
+
+    /* ================= SIDEBAR ================= */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      border-radius: 28px;
+      padding: 18px 14px 14px;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 10px 18px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--ios-blue-grad);
+      display: grid;
+      place-items: center;
+      color: #FFF;
+      box-shadow: var(--ios-blue-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      margin-top: 1px;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      padding: 8px 12px 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 15px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: all 0.22s var(--spring);
+      width: 100%;
+      text-align: left;
+    }
+
+    .nav-item:hover {
+      background: var(--glass-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--glass-active);
+      color: var(--ios-blue);
+      border-color: var(--glass-border);
+      box-shadow: 0 4px 14px -4px rgba(31, 45, 77, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    [data-theme="dark"] .nav-item.active {
+      box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .nav-item svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      color: var(--text-tertiary);
+      background: rgba(120, 120, 128, 0.12);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .nav-item.active .nav-badge {
+      background: var(--ios-blue-soft);
+      color: var(--ios-blue);
+    }
+
+    .devices-card {
+      margin-top: 18px;
+      padding: 13px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.38);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    [data-theme="dark"] .devices-card {
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+
+    .devices-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ios-green);
+      box-shadow: 0 0 0 3px var(--ios-green-soft);
+      animation: breathe 2.6s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 3px var(--ios-green-soft); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 6px transparent; }
+    }
+
+    .device-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 2px;
+    }
+
+    .device-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--glass-active);
+      border: 1px solid var(--glass-border);
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .device-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .device-sub {
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .lan-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: var(--glass-active);
+      border: 1px solid var(--glass-border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: transform 0.2s var(--spring), color 0.15s ease;
+    }
+
+    .lan-pill:hover {
+      color: var(--ios-blue);
+      transform: translateY(-1px);
+    }
+
+    /* ================= MAIN STAGE ================= */
+    .main-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+
+    .topbar {
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      right: 18px;
+      height: 54px;
+      padding: 0 10px 0 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 12;
+      background: var(--glass-panel-strong);
+      backdrop-filter: blur(30px) saturate(190%);
+      -webkit-backdrop-filter: blur(30px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm), var(--glass-highlight);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .page-title {
+      font-size: 15.5px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ios-green-soft);
+      color: #169B2B;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .status-pill {
+      color: var(--ios-green);
+    }
+
+    .status-pill.offline {
+      background: rgba(255, 59, 48, 0.14);
+      color: var(--ios-red);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .search-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: rgba(120, 120, 128, 0.11);
+      border: 1px solid transparent;
+      width: 190px;
+      transition: all 0.24s var(--spring);
+    }
+
+    .search-pill:focus-within {
+      background: var(--glass-active);
+      border-color: var(--glass-border);
+      width: 228px;
+      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.12);
+    }
+
+    .search-pill svg {
+      width: 14px;
+      height: 14px;
+      color: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+
+    .search-pill input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-primary);
+      width: 100%;
+    }
+
+    .search-pill input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .glass-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-pill);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: transform 0.2s var(--spring), background 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .glass-circle-btn {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .glass-circle-btn:hover {
+      background: var(--glass-active);
+      transform: scale(1.05);
+    }
+
+    .glass-circle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .glass-circle-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .mobile-filters {
+      display: none;
+    }
+
+    /* ================= STREAM ================= */
+    .stream-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 88px 24px 160px;
+      scroll-behavior: smooth;
+    }
+
+    .stream-container {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .empty-state {
+      margin: 64px auto 0;
+      max-width: 380px;
+      padding: 28px 24px;
+      border-radius: 26px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--ios-blue-soft);
+      color: var(--ios-blue);
+      display: grid;
+      place-items: center;
+      margin-bottom: 4px;
+    }
+
+    .empty-title {
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    .empty-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .time-chip {
+      align-self: center;
+      font-size: 11.5px;
+      font-weight: 550;
+      color: var(--text-secondary);
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: var(--glass-pill);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+    }
+
+    .msg-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      animation: msgIn 0.28s var(--spring);
+    }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .msg-group.self {
+      align-items: flex-end;
+    }
+
+    .msg-group.peer {
+      align-items: flex-start;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      padding: 0 8px;
+    }
+
+    .msg-device {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .msg-card {
+      position: relative;
+      max-width: min(520px, 86%);
+    }
+
+    .msg-card:hover .hover-pill {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .hover-pill {
+      position: absolute;
+      top: -16px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px 5px;
+      border-radius: 999px;
+      background: var(--glass-panel-strong);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm), var(--glass-highlight);
+      opacity: 0;
+      transform: translateY(5px) scale(0.96);
+      pointer-events: none;
+      transition: all 0.2s var(--spring);
+      z-index: 6;
+    }
+
+    .msg-group.self .hover-pill {
+      right: auto;
+      left: 12px;
+    }
+
+    .pill-act {
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 550;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .pill-act:hover {
+      background: rgba(120, 120, 128, 0.14);
+    }
+
+    .pill-act.danger:hover {
+      color: var(--ios-red);
+      background: rgba(255, 59, 48, 0.12);
+    }
+
+    /* ================= iOS BUBBLES ================= */
+    .text-bubble {
+      padding: 13px 17px;
+      font-size: 15px;
+      line-height: 1.56;
+      letter-spacing: -0.01em;
+      border-radius: 22px;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .msg-group.peer .text-bubble {
+      background: var(--bubble-peer-bg);
+      color: var(--bubble-peer-text);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm), var(--glass-highlight);
+      border-bottom-left-radius: 7px;
+    }
+
+    .msg-group.self .text-bubble {
+      background: var(--ios-blue-grad);
+      color: #FFFFFF;
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: var(--ios-blue-glow);
+      border-bottom-right-radius: 7px;
+    }
+
+    .text-bubble a.inline-url {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .msg-group.peer .text-bubble a.inline-url {
+      color: var(--ios-blue);
+    }
+
+    .link-card {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 15px;
+      background: rgba(120, 120, 128, 0.10);
+      border: 1px solid var(--glass-border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .msg-group.self .link-card {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .link-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #38BDF8, #007AFF);
+      color: #FFF;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .msg-group.self .link-icon {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .link-title {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-url {
+      font-size: 11px;
+      opacity: 0.72;
+      font-family: var(--font-mono);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Photo Glass Card */
+    .photo-card {
+      padding: 8px;
+      border-radius: 24px;
+      width: min(360px, 84vw);
+    }
+
+    .photo-frame {
+      position: relative;
+      border-radius: 17px;
+      overflow: hidden;
+      cursor: pointer;
+      background: rgba(120, 120, 128, 0.12);
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      font-size: 10.5px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: #FFF;
+      background: rgba(20, 24, 34, 0.38);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .photo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 6px 3px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .photo-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .photo-footer-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+
+    /* File Glass Card */
+    .file-card {
+      padding: 14px 16px;
+      border-radius: 22px;
+      width: min(416px, 86vw);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .file-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      background: linear-gradient(145deg, rgba(0, 122, 255, 0.22), rgba(56, 189, 248, 0.12));
+      color: var(--ios-blue);
+      border: 1px solid rgba(0, 122, 255, 0.22);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    .file-icon.zip {
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.28), rgba(245, 158, 11, 0.16));
+      color: #D97706;
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+
+    .file-icon.vid {
+      background: linear-gradient(145deg, rgba(167, 139, 250, 0.28), rgba(124, 58, 237, 0.16));
+      color: #7C3AED;
+      border-color: rgba(139, 92, 246, 0.25);
+    }
+
+    .file-icon.pdf {
+      background: linear-gradient(145deg, rgba(251, 113, 133, 0.28), rgba(225, 29, 72, 0.16));
+      color: #E11D48;
+      border-color: rgba(225, 29, 72, 0.24);
+    }
+
+    .file-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .file-name {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-sub {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      color: var(--text-tertiary);
+      margin-top: 3px;
+    }
+
+    .file-speed {
+      color: var(--ios-blue);
+      font-weight: 600;
+    }
+
+    .glass-action-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-active);
+      color: var(--ios-blue);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      transition: all 0.2s var(--spring);
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .glass-action-btn {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .glass-action-btn:hover {
+      background: var(--ios-blue);
+      color: #FFF;
+      border-color: transparent;
+      transform: scale(1.03);
+    }
+
+    .progress-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(120, 120, 128, 0.16);
+      margin-top: 9px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--ios-blue-grad);
+      transition: width 0.12s linear;
+    }
+
+    /* ================= COMPOSER DOCK ================= */
+    .dock-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0 22px 18px;
+      pointer-events: none;
+      z-index: 11;
+    }
+
+    .dock-inner {
+      max-width: 740px;
+      margin: 0 auto;
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .clipboard-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--glass-panel-strong);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm), var(--glass-highlight);
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: transform 0.2s var(--spring);
+    }
+
+    .clipboard-pill:hover {
+      transform: translateY(-2px);
+      color: var(--text-primary);
+    }
+
+    .clipboard-pill strong {
+      color: var(--ios-blue);
+      font-weight: 600;
+    }
+
+    .composer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 8px 8px 10px;
+      border-radius: 28px;
+      background: var(--glass-panel-strong);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-dock), var(--glass-highlight);
+    }
+
+    .composer-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tool-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(120, 120, 128, 0.10);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s var(--spring);
+    }
+
+    .tool-circle:hover {
+      background: var(--ios-blue-soft);
+      color: var(--ios-blue);
+      transform: scale(1.06);
+    }
+
+    .tool-circle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .composer-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      resize: none;
+      padding: 6px 8px;
+      max-height: 110px;
+    }
+
+    .composer-input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .send-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: var(--ios-blue-grad);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--ios-blue-glow);
+      transition: transform 0.2s var(--spring), filter 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .send-circle:hover {
+      transform: scale(1.06);
+      filter: brightness(1.05);
+    }
+
+    .send-circle:active {
+      transform: scale(0.94);
+    }
+
+    .send-circle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ================= DROP OVERLAY, MODALS, TOAST ================= */
+    .drop-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      place-items: center;
+      background: rgba(0, 122, 255, 0.14);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      pointer-events: none;
+    }
+
+    .drop-overlay.active {
+      display: grid;
+    }
+
+    .drop-box {
+      padding: 36px 48px;
+      border-radius: 30px;
+      text-align: center;
+      border: 2px dashed var(--ios-blue);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      place-items: center;
+      z-index: 50;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .qr-modal {
+      width: 332px;
+      border-radius: 30px;
+      padding: 26px 24px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qr-box {
+      width: 192px;
+      height: 192px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      padding: 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .qr-addr {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(120, 120, 128, 0.12);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lightbox-inner img {
+      max-width: 90vw;
+      max-height: 78vh;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s var(--spring);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= RESPONSIVE (iOS MOBILE) ================= */
+    @media (max-width: 860px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar {
+        display: none;
+      }
+      .main-stage {
+        border-radius: 0;
+      }
+      .topbar {
+        top: calc(10px + env(safe-area-inset-top));
+        left: 12px;
+        right: 12px;
+        height: 50px;
+        padding: 0 8px 0 16px;
+      }
+      .search-pill, .status-pill {
+        display: none;
+      }
+      .mobile-filters {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        position: absolute;
+        top: calc(70px + env(safe-area-inset-top));
+        left: 0;
+        right: 0;
+        padding: 0 14px;
+        overflow-x: auto;
+        z-index: 10;
+        scrollbar-width: none;
+      }
+      .mobile-filters::-webkit-scrollbar { display: none; }
+      .mob-pill {
+        border: 1px solid var(--glass-border);
+        background: var(--glass-pill);
+        backdrop-filter: blur(20px) saturate(170%);
+        -webkit-backdrop-filter: blur(20px) saturate(170%);
+        color: var(--text-secondary);
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        white-space: nowrap;
+        box-shadow: var(--glass-highlight);
+      }
+      .mob-pill.active {
+        background: var(--ios-blue-grad);
+        color: #FFF;
+        border-color: rgba(255, 255, 255, 0.3);
+        box-shadow: var(--ios-blue-glow);
+      }
+      .stream-scroll {
+        padding: calc(116px + env(safe-area-inset-top)) 14px 150px;
+      }
+      .dock-wrap {
+        padding: 0 12px calc(14px + env(safe-area-inset-bottom));
+      }
+      .hover-pill {
+        position: static;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        margin-top: 6px;
+        align-self: flex-end;
+        width: fit-content;
+      }
+      .msg-group.peer .hover-pill {
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wallpaper"></div>
+
+  <div class="app-shell">
+    <!-- ================= FLOATING GLASS SIDEBAR ================= -->
+    <aside class="sidebar glass">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Beam</div>
+          <div class="brand-sub">局域网传输助手</div>
+        </div>
+      </div>
+
+      <div class="nav-label">传输分类</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-filter="all" data-title="全部记录">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>全部记录</span>
+          <span class="nav-badge" id="count-all">0</span>
+        </button>
+
+        <button class="nav-item" data-filter="text" data-title="文字与链接">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="17" y1="10" x2="3" y2="10"/>
+            <line x1="21" y1="6" x2="3" y2="6"/>
+            <line x1="21" y1="14" x2="3" y2="14"/>
+            <line x1="17" y1="18" x2="3" y2="18"/>
+          </svg>
+          <span>文字与链接</span>
+          <span class="nav-badge" id="count-text">0</span>
+        </button>
+
+        <button class="nav-item" data-filter="photo" data-title="照片">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <span>照片</span>
+          <span class="nav-badge" id="count-photo">0</span>
+        </button>
+
+        <button class="nav-item" data-filter="file" data-title="文件与视频">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          <span>文件与视频</span>
+          <span class="nav-badge" id="count-file">0</span>
+        </button>
+      </nav>
+
+      <div class="devices-card">
+        <div class="devices-head">
+          <span>局域网设备</span>
+          <span class="live-dot"></span>
+        </div>
+        <div id="devicesList"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="lan-pill" id="openQrBtn" title="手机扫码访问">
+          <span id="sidebarAddr">连接中...</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+            <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/>
+          </svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN STAGE ================= -->
+    <main class="main-stage">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="pageTitle">全部记录</h1>
+          <span class="status-pill" id="statusPill">
+            <span class="live-dot" style="width:6px;height:6px;box-shadow:none;animation:none;"></span>
+            <span id="statusText">局域网直连</span>
+          </span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="搜索记录..." />
+          </div>
+
+          <button class="glass-circle-btn" id="qrTopBtn" title="手机扫码连接">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+              <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/>
+            </svg>
+          </button>
+
+          <button class="glass-circle-btn" id="themeToggle" title="切换浅色 / 深色玻璃">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="mobile-filters">
+        <button class="mob-pill active" data-filter="all" data-title="全部记录">全部</button>
+        <button class="mob-pill" data-filter="text" data-title="文字与链接">文字</button>
+        <button class="mob-pill" data-filter="photo" data-title="照片">照片</button>
+        <button class="mob-pill" data-filter="file" data-title="文件与视频">文件</button>
+      </div>
+
+      <div class="stream-scroll" id="streamScroll">
+        <div class="stream-container" id="streamContainer"></div>
+      </div>
+
+      <!-- Hidden file inputs -->
+      <input type="file" id="photoInput" accept="image/*,video/*" multiple hidden />
+      <input type="file" id="fileInput" multiple hidden />
+
+      <!-- Floating Liquid Glass Composer -->
+      <div class="dock-wrap">
+        <div class="dock-inner">
+          <button class="clipboard-pill" id="pasteSendBtn" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+            <span>剪贴板</span>
+            <strong>一键粘贴发送</strong>
+          </button>
+
+          <div class="composer">
+            <div class="composer-tools">
+              <button class="tool-circle" id="pickPhotoBtn" type="button" title="发送原图 / 视频">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+              </button>
+              <button class="tool-circle" id="pickFileBtn" type="button" title="发送任意文件（支持直接拖入窗口）">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                </svg>
+              </button>
+            </div>
+
+            <textarea class="composer-input" id="msgInput" rows="1" placeholder="输入文字、⌘V 粘贴截图，或拖入文件..."></textarea>
+
+            <button class="send-circle" id="sendBtn" type="button" title="发送">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="19" x2="12" y2="5"/>
+                <polyline points="5 12 12 5 19 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Drag & Drop Overlay -->
+  <div class="drop-overlay" id="dropOverlay">
+    <div class="drop-box glass">
+      <div style="font-size:18px;font-weight:700;color:var(--ios-blue);">松手即可局域网满速发送</div>
+      <div style="font-size:13px;color:var(--text-secondary);margin-top:6px;">支持原图、视频与任意大小文件</div>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="qr-modal glass">
+      <div style="font-size:16.5px;font-weight:700;">手机扫码即连</div>
+      <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
+        确保手机与电脑在同一 Wi-Fi 下<br/>Safari 打开后可“添加到主屏幕”
+      </div>
+      <div class="qr-box" id="qrBox">加载中...</div>
+      <div class="qr-addr" id="qrLanUrl" title="点击复制">—</div>
+      <div class="qr-addr" id="qrLocalUrl" title="点击复制" style="opacity:0.78;">—</div>
+      <button class="glass-action-btn" id="closeQrBtn" style="width:100%;padding:10px;margin-top:4px;">关闭</button>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div class="modal-backdrop" id="lightboxModal">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="预览" />
+      <div class="lightbox-bar glass">
+        <span id="lightboxName" style="font-size:13px;font-weight:600;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+        <a id="lightboxDownload" class="glass-action-btn" href="#" download>下载原图</a>
+        <button class="glass-action-btn" id="closeLightboxBtn" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast glass" id="toast"></div>
+
+  <script>
+    // ================= DEVICE & STATE =================
+    function detectDeviceName() {
+      const ua = navigator.userAgent || '';
+      if (/iPhone/i.test(ua)) return 'iPhone';
+      if (/iPad/i.test(ua)) return 'iPad';
+      if (/Android/i.test(ua)) return 'Android';
+      if (/Macintosh|Mac OS X/i.test(ua)) return 'Mac';
+      if (/Windows/i.test(ua)) return 'Windows';
+      if (/Linux/i.test(ua)) return 'Linux';
+      return '浏览器';
+    }
+
+    const CURRENT_DEVICE = detectDeviceName();
+    const IS_MOBILE = /iPhone|iPad|Android/i.test(navigator.userAgent || '');
+    const IS_LOCAL_HOST = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    let serverPlatform = 'darwin';
+
+    let allMessages = [];
+    let activeUploads = []; // { tempId, fileName, loaded, total, speed, device }
+    let currentFilter = 'all';
+    let searchQuery = '';
+    let toastTimer = null;
+
+    const $ = id => document.getElementById(id);
+    const streamScroll = $('streamScroll');
+    const streamContainer = $('streamContainer');
+    const msgInput = $('msgInput');
+
+    // ================= UTILS =================
+    function showToast(text) {
+      const el = $('toast');
+      el.textContent = text;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return '0 B';
+      const units = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+      const val = bytes / Math.pow(1024, i);
+      return `${val >= 100 || i === 0 ? val.toFixed(0) : val.toFixed(1)} ${units[i]}`;
+    }
+
+    function formatTime(ts) {
+      const d = new Date(ts);
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function formatDayLabel(ts) {
+      const d = new Date(ts);
+      const now = new Date();
+      const sameDay = d.toDateString() === now.toDateString();
+      return sameDay ? `今天 ${formatTime(ts)}` : `${d.getMonth() + 1}月${d.getDate()}日 ${formatTime(ts)}`;
+    }
+
+    function extBadge(fileName) {
+      const m = /\.([a-zA-Z0-9]{1,5})$/.exec(fileName || '');
+      return m ? m[1].toUpperCase() : 'FILE';
+    }
+
+    function extClass(ext) {
+      if (['ZIP', 'RAR', '7Z', 'TAR', 'GZ', 'DMG'].includes(ext)) return 'zip';
+      if (['MP4', 'MOV', 'WEBM', 'MKV', 'M4V'].includes(ext)) return 'vid';
+      if (['PDF'].includes(ext)) return 'pdf';
+      return '';
+    }
+
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast('已复制到剪贴板');
+          return;
+        }
+      } catch {}
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已复制到剪贴板');
+      } catch {
+        showToast('复制失败，请长按手动复制');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function scrollToBottom(smooth = true) {
+      requestAnimationFrame(() => {
+        streamScroll.scrollTo({
+          top: streamScroll.scrollHeight,
+          behavior: smooth ? 'smooth' : 'auto'
+        });
+      });
+    }
+
+    // ================= RENDER =================
+    function updateCounts() {
+      $('count-all').textContent = allMessages.length;
+      $('count-text').textContent = allMessages.filter(m => m.kind === 'text').length;
+      $('count-photo').textContent = allMessages.filter(m => m.kind === 'photo').length;
+      $('count-file').textContent = allMessages.filter(m => m.kind === 'file').length;
+    }
+
+    function renderDevices(devices) {
+      const list = $('devicesList');
+      list.innerHTML = devices.map(d => {
+        const icon = d.kind === 'phone'
+          ? '<rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/>'
+          : '<rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="17" cy="12" r="1"/>';
+        return `
+          <div class="device-row">
+            <div class="device-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>
+            </div>
+            <div>
+              <div class="device-name">${escapeHtml(d.name)}</div>
+              <div class="device-sub">${escapeHtml(d.role)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTextContent(text) {
+      const urlRegex = /(https?:\/\/[^\s]+)/g;
+      const urls = text.match(urlRegex) || [];
+      const linked = escapeHtml(text).replace(urlRegex, url => {
+        return `<a class="inline-url" href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
+      });
+
+      let preview = '';
+      if (urls.length > 0) {
+        try {
+          const u = new URL(urls[0]);
+          const host = u.hostname.replace(/^www\./, '');
+          const letter = (host[0] || 'L').toUpperCase();
+          preview = `
+            <a class="link-card" href="${escapeHtml(urls[0])}" target="_blank" rel="noopener noreferrer">
+              <div class="link-icon">${escapeHtml(letter)}</div>
+              <div style="min-width:0;">
+                <div class="link-title">${escapeHtml(host)}</div>
+                <div class="link-url">${escapeHtml(urls[0])}</div>
+              </div>
+            </a>`;
+        } catch {}
+      }
+      return linked + preview;
+    }
+
+    function renderStream() {
+      updateCounts();
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = allMessages.filter(m => {
+        if (currentFilter !== 'all' && m.kind !== currentFilter) return false;
+        if (!q) return true;
+        if (m.kind === 'text') return (m.text || '').toLowerCase().includes(q);
+        return (m.fileName || '').toLowerCase().includes(q);
+      });
+
+      if (filtered.length === 0 && activeUploads.length === 0) {
+        streamContainer.innerHTML = `
+          <div class="empty-state glass-card">
+            <div class="empty-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <div class="empty-title">${q ? '没有匹配的记录' : '局域网传输已就绪'}</div>
+            <div class="empty-desc">
+              ${q ? '试试换个关键词搜索' : '发送文字、粘贴截图，或直接拖入照片与文件。<br/>点右上角二维码用 iPhone 扫码即可实时互传。'}
+            </div>
+          </div>`;
+        return;
+      }
+
+      let html = '';
+      let lastTimeChip = 0;
+
+      for (const msg of filtered) {
+        if (msg.createdAt - lastTimeChip > 10 * 60 * 1000) {
+          html += `<div class="time-chip">${formatDayLabel(msg.createdAt)}</div>`;
+          lastTimeChip = msg.createdAt;
+        }
+
+        const isSelf = msg.device === CURRENT_DEVICE;
+        const side = isSelf ? 'self' : 'peer';
+        const meta = isSelf
+          ? `<span>${formatTime(msg.createdAt)}</span><span class="msg-device">${escapeHtml(msg.device)}</span>`
+          : `<span class="msg-device">${escapeHtml(msg.device)}</span><span>${formatTime(msg.createdAt)}</span>`;
+
+        if (msg.kind === 'text') {
+          html += `
+            <div class="msg-group ${side}" data-id="${msg.id}">
+              <div class="msg-meta">${meta}</div>
+              <div class="msg-card">
+                <div class="text-bubble">${renderTextContent(msg.text)}</div>
+                <div class="hover-pill">
+                  <button class="pill-act" data-act="copy" data-id="${msg.id}">复制</button>
+                  <button class="pill-act danger" data-act="delete" data-id="${msg.id}">删除</button>
+                </div>
+              </div>
+            </div>`;
+        } else if (msg.kind === 'photo') {
+          const ext = extBadge(msg.fileName);
+          const sec = msg.elapsedMs ? `${(msg.elapsedMs / 1000).toFixed(1)}s` : '';
+          html += `
+            <div class="msg-group ${side}" data-id="${msg.id}">
+              <div class="msg-meta">${meta}</div>
+              <div class="msg-card photo-card glass-card">
+                <div class="photo-frame" data-act="preview" data-id="${msg.id}">
+                  <span class="photo-badge">${escapeHtml(ext)} · ${formatBytes(msg.size)}</span>
+                  <img src="${msg.url}" alt="${escapeHtml(msg.fileName)}" loading="lazy" />
+                </div>
+                <div class="photo-footer">
+                  <span class="photo-name">${escapeHtml(msg.fileName)}</span>
+                  <span class="photo-footer-meta">${sec ? `${sec} 到达` : '原图'}</span>
+                </div>
+                <div class="hover-pill">
+                  <a class="pill-act" href="${msg.url}?download=1" download="${escapeHtml(msg.fileName)}" style="text-decoration:none;">下载原图</a>
+                  ${IS_LOCAL_HOST ? `<button class="pill-act" data-act="reveal" data-id="${msg.id}">${serverPlatform === 'darwin' ? '在访达显示' : '打开所在目录'}</button>` : ''}
+                  <button class="pill-act danger" data-act="delete" data-id="${msg.id}">删除</button>
+                </div>
+              </div>
+            </div>`;
+        } else {
+          const ext = extBadge(msg.fileName);
+          const sec = msg.elapsedMs ? `${(msg.elapsedMs / 1000).toFixed(1)}s 到达` : '已保存';
+          html += `
+            <div class="msg-group ${side}" data-id="${msg.id}">
+              <div class="msg-meta">${meta}</div>
+              <div class="msg-card file-card glass-card">
+                <div class="file-icon ${extClass(ext)}">${escapeHtml(ext)}</div>
+                <div class="file-body">
+                  <div class="file-name" title="${escapeHtml(msg.fileName)}">${escapeHtml(msg.fileName)}</div>
+                  <div class="file-sub">
+                    <span>${formatBytes(msg.size)}</span>
+                    <span>·</span>
+                    <span class="file-speed">${sec}</span>
+                  </div>
+                </div>
+                <a class="glass-action-btn" href="${msg.url}?download=1" download="${escapeHtml(msg.fileName)}">下载</a>
+                <div class="hover-pill">
+                  ${IS_LOCAL_HOST ? `<button class="pill-act" data-act="reveal" data-id="${msg.id}">${serverPlatform === 'darwin' ? '在访达显示' : '打开所在目录'}</button>` : ''}
+                  <button class="pill-act danger" data-act="delete" data-id="${msg.id}">删除</button>
+                </div>
+              </div>
+            </div>`;
+        }
+      }
+
+      // Render active upload progress cards
+      for (const up of activeUploads) {
+        const pct = up.total > 0 ? Math.min(100, Math.round((up.loaded / up.total) * 100)) : 0;
+        const ext = extBadge(up.fileName);
+        html += `
+          <div class="msg-group self">
+            <div class="msg-meta"><span>正在发送 · ${pct}%</span><span class="msg-device">${escapeHtml(CURRENT_DEVICE)}</span></div>
+            <div class="msg-card file-card glass-card">
+              <div class="file-icon ${extClass(ext)}">${escapeHtml(ext)}</div>
+              <div class="file-body">
+                <div class="file-name">${escapeHtml(up.fileName)}</div>
+                <div class="file-sub">
+                  <span>${formatBytes(up.loaded)} / ${formatBytes(up.total)}</span>
+                  <span>·</span>
+                  <span class="file-speed">${up.speed || '传输中...'}</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${pct}%"></div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      streamContainer.innerHTML = html;
+    }
+
+    // ================= ACTIONS =================
+    async function sendTextMessage(rawText) {
+      const text = (rawText ?? msgInput.value).trim();
+      if (!text) return;
+      if (rawText === undefined) {
+        msgInput.value = '';
+        msgInput.style.height = 'auto';
+      }
+      try {
+        const res = await fetch('/api/messages/text', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, device: CURRENT_DEVICE })
+        });
+        if (!res.ok) throw new Error('发送失败');
+      } catch (e) {
+        showToast('发送失败，请检查网络连接');
+      }
+    }
+
+    function uploadFile(file) {
+      if (!file) return;
+      const tempId = `${Date.now()}_${Math.random()}`;
+      const record = { tempId, fileName: file.name || `截图_${Date.now()}.png`, loaded: 0, total: file.size, speed: '' };
+      activeUploads.push(record);
+      renderStream();
+      scrollToBottom();
+
+      const xhr = new XMLHttpRequest();
+      const startTime = Date.now();
+      xhr.open('POST', '/api/upload');
+      xhr.setRequestHeader('x-file-name', encodeURIComponent(record.fileName));
+      xhr.setRequestHeader('x-device', encodeURIComponent(CURRENT_DEVICE));
+      xhr.setRequestHeader('x-mime-type', file.type || 'application/octet-stream');
+
+      xhr.upload.onprogress = e => {
+        if (!e.lengthComputable) return;
+        record.loaded = e.loaded;
+        record.total = e.total;
+        const elapsed = Math.max(0.1, (Date.now() - startTime) / 1000);
+        record.speed = `${formatBytes(e.loaded / elapsed)}/s`;
+        renderStream();
+      };
+
+      const cleanup = () => {
+        activeUploads = activeUploads.filter(u => u.tempId !== tempId);
+        renderStream();
+      };
+
+      xhr.onload = () => {
+        cleanup();
+        if (xhr.status >= 200 && xhr.status < 300) {
+          showToast(`已发送 ${record.fileName}`);
+        } else {
+          showToast('上传失败');
+        }
+      };
+
+      xhr.onerror = () => {
+        cleanup();
+        showToast('网络中断，上传失败');
+      };
+
+      xhr.send(file);
+    }
+
+    function handleFiles(fileList) {
+      for (const f of Array.from(fileList || [])) {
+        uploadFile(f);
+      }
+    }
+
+    // Event delegation on stream
+    streamContainer.addEventListener('click', async e => {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const act = btn.dataset.act;
+      const id = btn.dataset.id;
+      const msg = allMessages.find(m => m.id === id);
+      if (!msg) return;
+
+      if (act === 'copy') {
+        await copyText(msg.text || '');
+      } else if (act === 'delete') {
+        await fetch(`/api/messages/${encodeURIComponent(id)}`, { method: 'DELETE' });
+        showToast('已删除');
+      } else if (act === 'reveal') {
+        await fetch(`/api/messages/${encodeURIComponent(id)}/reveal`, { method: 'POST' });
+        showToast(serverPlatform === 'darwin' ? '已在访达中显示' : '已打开所在文件夹');
+      } else if (act === 'preview') {
+        $('lightboxImg').src = msg.url;
+        $('lightboxName').textContent = msg.fileName;
+        $('lightboxDownload').href = `${msg.url}?download=1`;
+        $('lightboxDownload').download = msg.fileName;
+        $('lightboxModal').classList.add('open');
+      }
+    });
+
+    // Composer events
+    $('sendBtn').addEventListener('click', () => sendTextMessage());
+
+    msgInput.addEventListener('input', () => {
+      msgInput.style.height = 'auto';
+      msgInput.style.height = Math.min(msgInput.scrollHeight, 110) + 'px';
+    });
+
+    msgInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !IS_MOBILE) {
+        e.preventDefault();
+        sendTextMessage();
+      }
+    });
+
+    $('pickPhotoBtn').addEventListener('click', () => $('photoInput').click());
+    $('pickFileBtn').addEventListener('click', () => $('fileInput').click());
+    $('photoInput').addEventListener('change', e => { handleFiles(e.target.files); e.target.value = ''; });
+    $('fileInput').addEventListener('change', e => { handleFiles(e.target.files); e.target.value = ''; });
+
+    // Paste screenshot or file anywhere
+    window.addEventListener('paste', e => {
+      const items = e.clipboardData?.items || [];
+      const files = [];
+      for (const item of items) {
+        if (item.kind === 'file') {
+          const f = item.getAsFile();
+          if (f) files.push(f);
+        }
+      }
+      if (files.length > 0) {
+        e.preventDefault();
+        handleFiles(files);
+      }
+    });
+
+    // Clipboard quick-send button
+    $('pasteSendBtn').addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard?.readText) {
+          const clip = await navigator.clipboard.readText();
+          if (clip && clip.trim()) {
+            await sendTextMessage(clip);
+            return;
+          }
+        }
+      } catch {}
+      msgInput.focus();
+      showToast('请直接按 ⌘V 或长按粘贴发送');
+    });
+
+    // Drag & Drop anywhere
+    let dragDepth = 0;
+    const dropOverlay = $('dropOverlay');
+    window.addEventListener('dragenter', e => {
+      if (e.dataTransfer?.types?.includes('Files')) {
+        dragDepth++;
+        dropOverlay.classList.add('active');
+      }
+    });
+    window.addEventListener('dragover', e => { e.preventDefault(); });
+    window.addEventListener('dragleave', () => {
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) dropOverlay.classList.remove('active');
+    });
+    window.addEventListener('drop', e => {
+      e.preventDefault();
+      dragDepth = 0;
+      dropOverlay.classList.remove('active');
+      if (e.dataTransfer?.files?.length) handleFiles(e.dataTransfer.files);
+    });
+
+    // Filter & Search
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        $('pageTitle').textContent = btn.dataset.title;
+        filterButtons.forEach(b => b.classList.toggle('active', b.dataset.filter === currentFilter));
+        renderStream();
+      });
+    });
+
+    $('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderStream();
+    });
+
+    // Theme Toggle
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('beam-theme');
+    if (savedTheme) root.setAttribute('data-theme', savedTheme);
+    $('themeToggle').addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('beam-theme', next);
+    });
+
+    // Modals
+    const qrModal = $('qrModal');
+    const openQr = () => qrModal.classList.add('open');
+    const closeQr = () => qrModal.classList.remove('open');
+    $('openQrBtn').addEventListener('click', openQr);
+    $('qrTopBtn').addEventListener('click', openQr);
+    $('closeQrBtn').addEventListener('click', closeQr);
+    qrModal.addEventListener('click', e => { if (e.target === qrModal) closeQr(); });
+
+    $('qrLanUrl').addEventListener('click', () => copyText($('qrLanUrl').textContent));
+    $('qrLocalUrl').addEventListener('click', () => copyText($('qrLocalUrl').textContent));
+
+    const lightboxModal = $('lightboxModal');
+    $('closeLightboxBtn').addEventListener('click', () => lightboxModal.classList.remove('open'));
+    lightboxModal.addEventListener('click', e => { if (e.target === lightboxModal) lightboxModal.classList.remove('open'); });
+
+    // ================= INIT & SSE =================
+    async function boot() {
+      const [infoRes, msgRes] = await Promise.all([
+        fetch('/api/info'),
+        fetch('/api/messages')
+      ]);
+      const info = await infoRes.json();
+      const data = await msgRes.json();
+
+      serverPlatform = info.platform || 'darwin';
+      $('sidebarAddr').textContent = `${info.lanIp}:${info.port}`;
+      $('qrBox').innerHTML = info.qrSvg;
+      $('qrLanUrl').textContent = info.lanUrl;
+      $('qrLocalUrl').textContent = info.localUrl;
+      renderDevices(info.devices || []);
+
+      allMessages = data.messages || [];
+      renderStream();
+      scrollToBottom(false);
+
+      // Connect SSE
+      const clientId = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}_${Math.random().toString(36).slice(2)}`);
+      const isHostTab = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      const es = new EventSource(`/api/events?device=${encodeURIComponent(CURRENT_DEVICE)}&clientId=${encodeURIComponent(clientId)}&host=${isHostTab ? '1' : '0'}`);
+      window.addEventListener('pagehide', () => {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(`/api/client-leave?clientId=${encodeURIComponent(clientId)}`);
+        }
+      });
+      es.addEventListener('open', () => {
+        $('statusPill').classList.remove('offline');
+        $('statusText').textContent = '局域网直连';
+      });
+      es.addEventListener('error', () => {
+        $('statusPill').classList.add('offline');
+        $('statusText').textContent = '重连中...';
+      });
+      es.addEventListener('devices', e => {
+        renderDevices(JSON.parse(e.data));
+      });
+      es.addEventListener('message', e => {
+        const msg = JSON.parse(e.data);
+        if (!allMessages.some(m => m.id === msg.id)) {
+          allMessages.push(msg);
+          renderStream();
+          scrollToBottom();
+        }
+      });
+      es.addEventListener('delete', e => {
+        const { id } = JSON.parse(e.data);
+        allMessages = allMessages.filter(m => m.id !== id);
+        renderStream();
+      });
+    }
+
+    boot();
+  </script>
+</body>
+</html>
