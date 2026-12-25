@@ -12,10 +12,9 @@
   <title>Beam — 局域网传输助手</title>
   <style>
     :root {
-      /* Apple Liquid Glass — Light Mode */
       --bg-canvas: #E9EFF8;
       --glass-panel: rgba(255, 255, 255, 0.54);
-      --glass-panel-strong: rgba(255, 255, 255, 0.72);
+      --glass-panel-strong: rgba(255, 255, 255, 0.74);
       --glass-card: rgba(255, 255, 255, 0.68);
       --glass-pill: rgba(255, 255, 255, 0.58);
       --glass-hover: rgba(255, 255, 255, 0.82);
@@ -51,7 +50,7 @@
     [data-theme="dark"] {
       --bg-canvas: #090D16;
       --glass-panel: rgba(28, 33, 46, 0.52);
-      --glass-panel-strong: rgba(34, 40, 56, 0.68);
+      --glass-panel-strong: rgba(34, 40, 56, 0.72);
       --glass-card: rgba(34, 40, 56, 0.58);
       --glass-pill: rgba(42, 49, 68, 0.55);
       --glass-hover: rgba(58, 67, 90, 0.64);
@@ -80,12 +79,7 @@
       --bubble-peer-text: rgba(255, 255, 255, 0.94);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       height: 100%;
@@ -177,17 +171,8 @@
       flex-shrink: 0;
     }
 
-    .brand-name {
-      font-size: 16.5px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-    }
-
-    .brand-sub {
-      font-size: 11.5px;
-      color: var(--text-tertiary);
-      margin-top: 1px;
-    }
+    .brand-name { font-size: 16.5px; font-weight: 700; letter-spacing: -0.025em; }
+    .brand-sub { font-size: 11.5px; color: var(--text-tertiary); margin-top: 1px; }
 
     .nav-label {
       font-size: 11px;
@@ -197,11 +182,7 @@
       letter-spacing: 0.02em;
     }
 
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
 
     .nav-item {
       display: flex;
@@ -221,10 +202,7 @@
       text-align: left;
     }
 
-    .nav-item:hover {
-      background: var(--glass-hover);
-      color: var(--text-primary);
-    }
+    .nav-item:hover { background: var(--glass-hover); color: var(--text-primary); }
 
     .nav-item.active {
       background: var(--glass-active);
@@ -237,11 +215,7 @@
       box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
-    .nav-item svg {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-    }
+    .nav-item svg { width: 17px; height: 17px; flex-shrink: 0; }
 
     .nav-badge {
       margin-left: auto;
@@ -253,10 +227,7 @@
       border-radius: 99px;
     }
 
-    .nav-item.active .nav-badge {
-      background: var(--ios-blue-soft);
-      color: var(--ios-blue);
-    }
+    .nav-item.active .nav-badge { background: var(--ios-blue-soft); color: var(--ios-blue); }
 
     .devices-card {
       margin-top: 18px;
@@ -296,12 +267,7 @@
       50% { transform: scale(1.08); box-shadow: 0 0 0 6px transparent; }
     }
 
-    .device-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 2px;
-    }
+    .device-row { display: flex; align-items: center; gap: 10px; padding: 6px 2px; }
 
     .device-icon {
       width: 30px;
@@ -315,20 +281,10 @@
       flex-shrink: 0;
     }
 
-    .device-name {
-      font-size: 13px;
-      font-weight: 600;
-    }
+    .device-name { font-size: 13px; font-weight: 600; }
+    .device-sub { font-size: 11px; color: var(--text-tertiary); }
 
-    .device-sub {
-      font-size: 11px;
-      color: var(--text-tertiary);
-    }
-
-    .sidebar-footer {
-      margin-top: auto;
-      padding-top: 12px;
-    }
+    .sidebar-footer { margin-top: auto; padding-top: 12px; }
 
     .lan-pill {
       display: flex;
@@ -345,10 +301,7 @@
       transition: transform 0.2s var(--spring), color 0.15s ease;
     }
 
-    .lan-pill:hover {
-      color: var(--ios-blue);
-      transform: translateY(-1px);
-    }
+    .lan-pill:hover { color: var(--ios-blue); transform: translateY(-1px); }
 
     /* ================= MAIN STAGE ================= */
     .main-stage {
@@ -381,19 +334,8 @@
       box-shadow: var(--glass-shadow-sm), var(--glass-highlight);
     }
 
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .page-title {
-      font-size: 15.5px;
-      font-weight: 650;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .page-title { font-size: 15.5px; font-weight: 650; letter-spacing: -0.02em; white-space: nowrap; }
 
     .status-pill {
       display: inline-flex;
@@ -408,20 +350,10 @@
       white-space: nowrap;
     }
 
-    [data-theme="dark"] .status-pill {
-      color: var(--ios-green);
-    }
+    [data-theme="dark"] .status-pill { color: var(--ios-green); }
+    .status-pill.offline { background: rgba(255, 59, 48, 0.14); color: var(--ios-red); }
 
-    .status-pill.offline {
-      background: rgba(255, 59, 48, 0.14);
-      color: var(--ios-red);
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .topbar-right { display: flex; align-items: center; gap: 6px; }
 
     .search-pill {
       display: flex;
@@ -432,23 +364,18 @@
       border-radius: 999px;
       background: rgba(120, 120, 128, 0.11);
       border: 1px solid transparent;
-      width: 190px;
+      width: 180px;
       transition: all 0.24s var(--spring);
     }
 
     .search-pill:focus-within {
       background: var(--glass-active);
       border-color: var(--glass-border);
-      width: 228px;
+      width: 220px;
       box-shadow: 0 4px 14px rgba(0, 122, 255, 0.12);
     }
 
-    .search-pill svg {
-      width: 14px;
-      height: 14px;
-      color: var(--text-tertiary);
-      flex-shrink: 0;
-    }
+    .search-pill svg { width: 14px; height: 14px; color: var(--text-tertiary); flex-shrink: 0; }
 
     .search-pill input {
       border: none;
@@ -460,9 +387,7 @@
       width: 100%;
     }
 
-    .search-pill input::placeholder {
-      color: var(--text-tertiary);
-    }
+    .search-pill input::placeholder { color: var(--text-tertiary); }
 
     .glass-circle-btn {
       width: 36px;
@@ -475,31 +400,17 @@
       place-items: center;
       cursor: pointer;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-      transition: transform 0.2s var(--spring), background 0.18s ease;
+      transition: transform 0.2s var(--spring), background 0.18s ease, color 0.18s ease;
       flex-shrink: 0;
     }
 
-    [data-theme="dark"] .glass-circle-btn {
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    }
+    [data-theme="dark"] .glass-circle-btn { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); }
+    .glass-circle-btn:hover { background: var(--glass-active); transform: scale(1.05); }
+    .glass-circle-btn.danger:hover { color: var(--ios-red); }
+    .glass-circle-btn:active { transform: scale(0.95); }
+    .glass-circle-btn svg { width: 16px; height: 16px; }
 
-    .glass-circle-btn:hover {
-      background: var(--glass-active);
-      transform: scale(1.05);
-    }
-
-    .glass-circle-btn:active {
-      transform: scale(0.95);
-    }
-
-    .glass-circle-btn svg {
-      width: 16px;
-      height: 16px;
-    }
-
-    .mobile-filters {
-      display: none;
-    }
+    .mobile-filters { display: none; }
 
     /* ================= STREAM ================= */
     .stream-scroll {
@@ -540,16 +451,8 @@
       margin-bottom: 4px;
     }
 
-    .empty-title {
-      font-size: 16px;
-      font-weight: 650;
-    }
-
-    .empty-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
+    .empty-title { font-size: 16px; font-weight: 650; }
+    .empty-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
 
     .time-chip {
       align-self: center;
@@ -576,13 +479,8 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .msg-group.self {
-      align-items: flex-end;
-    }
-
-    .msg-group.peer {
-      align-items: flex-start;
-    }
+    .msg-group.self { align-items: flex-end; }
+    .msg-group.peer { align-items: flex-start; }
 
     .msg-meta {
       display: flex;
@@ -593,15 +491,9 @@
       padding: 0 8px;
     }
 
-    .msg-device {
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
+    .msg-device { font-weight: 600; color: var(--text-secondary); }
 
-    .msg-card {
-      position: relative;
-      max-width: min(520px, 86%);
-    }
+    .msg-card { position: relative; max-width: min(520px, 86%); }
 
     .msg-card:hover .hover-pill {
       opacity: 1;
@@ -630,10 +522,7 @@
       z-index: 6;
     }
 
-    .msg-group.self .hover-pill {
-      right: auto;
-      left: 12px;
-    }
+    .msg-group.self .hover-pill { right: auto; left: 12px; }
 
     .pill-act {
       border: none;
@@ -649,17 +538,12 @@
       align-items: center;
       gap: 4px;
       white-space: nowrap;
+      text-decoration: none;
       transition: background 0.15s ease;
     }
 
-    .pill-act:hover {
-      background: rgba(120, 120, 128, 0.14);
-    }
-
-    .pill-act.danger:hover {
-      color: var(--ios-red);
-      background: rgba(255, 59, 48, 0.12);
-    }
+    .pill-act:hover { background: rgba(120, 120, 128, 0.14); }
+    .pill-act.danger:hover { color: var(--ios-red); background: rgba(255, 59, 48, 0.12); }
 
     /* ================= iOS BUBBLES ================= */
     .text-bubble {
@@ -692,15 +576,8 @@
       border-bottom-right-radius: 7px;
     }
 
-    .text-bubble a.inline-url {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .msg-group.peer .text-bubble a.inline-url {
-      color: var(--ios-blue);
-    }
+    .text-bubble a.inline-url { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .msg-group.peer .text-bubble a.inline-url { color: var(--ios-blue); }
 
     .link-card {
       margin-top: 10px;
@@ -715,10 +592,7 @@
       color: inherit;
     }
 
-    .msg-group.self .link-card {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.22);
-    }
+    .msg-group.self .link-card { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.22); }
 
     .link-icon {
       width: 34px;
@@ -733,64 +607,71 @@
       flex-shrink: 0;
     }
 
-    .msg-group.self .link-icon {
-      background: rgba(255, 255, 255, 0.24);
-    }
+    .msg-group.self .link-icon { background: rgba(255, 255, 255, 0.24); }
+    .link-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .link-url { font-size: 11px; opacity: 0.72; font-family: var(--font-mono); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .link-title {
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .link-url {
-      font-size: 11px;
-      opacity: 0.72;
-      font-family: var(--font-mono);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Photo Glass Card */
+    /* ================= PHOTO SINGLE & MULTI-GRID CARD ================= */
     .photo-card {
       padding: 8px;
       border-radius: 24px;
-      width: min(360px, 84vw);
+      width: min(400px, 84vw);
     }
 
-    .photo-frame {
-      position: relative;
+    .photo-grid {
+      display: grid;
+      gap: 5px;
       border-radius: 17px;
+      overflow: hidden;
+    }
+
+    .photo-grid.count-1 { grid-template-columns: 1fr; }
+    .photo-grid.count-2 { grid-template-columns: repeat(2, 1fr); }
+    .photo-grid.count-3 { grid-template-columns: 1.35fr 1fr; grid-template-rows: 126px 126px; }
+    .photo-grid.count-many { grid-template-columns: repeat(3, 1fr); }
+
+    .photo-tile {
+      position: relative;
       overflow: hidden;
       cursor: pointer;
       background: rgba(120, 120, 128, 0.12);
     }
 
-    .photo-frame img {
-      display: block;
-      width: 100%;
-      max-height: 340px;
-      object-fit: cover;
-    }
+    .photo-grid.count-1 .photo-tile img { width: 100%; max-height: 340px; object-fit: cover; display: block; }
+    .photo-grid.count-2 .photo-tile { height: 180px; }
+    .photo-grid.count-3 .photo-tile.first { grid-row: span 2; }
+    .photo-grid.count-many .photo-tile { aspect-ratio: 1 / 1; }
+    .photo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s var(--spring); }
+    .photo-tile:hover img { transform: scale(1.03); }
 
     .photo-badge {
       position: absolute;
-      top: 9px;
-      left: 9px;
-      font-size: 10.5px;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      font-size: 10px;
       font-family: var(--font-mono);
       font-weight: 600;
       color: #FFF;
-      background: rgba(20, 24, 34, 0.38);
+      background: rgba(20, 24, 34, 0.42);
       backdrop-filter: blur(12px) saturate(160%);
       -webkit-backdrop-filter: blur(12px) saturate(160%);
       border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
+    }
+
+    .more-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      color: #FFF;
+      font-size: 20px;
+      font-weight: 700;
+      font-family: var(--font-mono);
     }
 
     .photo-footer {
@@ -803,21 +684,30 @@
       color: var(--text-secondary);
     }
 
-    .photo-name {
-      white-space: nowrap;
+    .photo-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .photo-footer-meta { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-tertiary); flex-shrink: 0; }
+
+    /* ================= INLINE VIDEO CARD ================= */
+    .video-card {
+      padding: 8px;
+      border-radius: 24px;
+      width: min(420px, 86vw);
+    }
+
+    .video-wrap {
+      border-radius: 17px;
       overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
+      background: #000;
     }
 
-    .photo-footer-meta {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-tertiary);
-      flex-shrink: 0;
+    .video-wrap video {
+      display: block;
+      width: 100%;
+      max-height: 300px;
+      outline: none;
     }
 
-    /* File Glass Card */
+    /* ================= FILE CARD ================= */
     .file-card {
       padding: 14px 16px;
       border-radius: 22px;
@@ -844,51 +734,14 @@
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55);
     }
 
-    .file-icon.zip {
-      background: linear-gradient(145deg, rgba(251, 191, 36, 0.28), rgba(245, 158, 11, 0.16));
-      color: #D97706;
-      border-color: rgba(245, 158, 11, 0.25);
-    }
+    .file-icon.zip { background: linear-gradient(145deg, rgba(251, 191, 36, 0.28), rgba(245, 158, 11, 0.16)); color: #D97706; border-color: rgba(245, 158, 11, 0.25); }
+    .file-icon.vid { background: linear-gradient(145deg, rgba(167, 139, 250, 0.28), rgba(124, 58, 237, 0.16)); color: #7C3AED; border-color: rgba(139, 92, 246, 0.25); }
+    .file-icon.pdf { background: linear-gradient(145deg, rgba(251, 113, 133, 0.28), rgba(225, 29, 72, 0.16)); color: #E11D48; border-color: rgba(225, 29, 72, 0.24); }
 
-    .file-icon.vid {
-      background: linear-gradient(145deg, rgba(167, 139, 250, 0.28), rgba(124, 58, 237, 0.16));
-      color: #7C3AED;
-      border-color: rgba(139, 92, 246, 0.25);
-    }
-
-    .file-icon.pdf {
-      background: linear-gradient(145deg, rgba(251, 113, 133, 0.28), rgba(225, 29, 72, 0.16));
-      color: #E11D48;
-      border-color: rgba(225, 29, 72, 0.24);
-    }
-
-    .file-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .file-name {
-      font-size: 14px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .file-sub {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 11.5px;
-      font-family: var(--font-mono);
-      color: var(--text-tertiary);
-      margin-top: 3px;
-    }
-
-    .file-speed {
-      color: var(--ios-blue);
-      font-weight: 600;
-    }
+    .file-body { flex: 1; min-width: 0; }
+    .file-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-sub { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-family: var(--font-mono); color: var(--text-tertiary); margin-top: 3px; }
+    .file-speed { color: var(--ios-blue); font-weight: 600; }
 
     .glass-action-btn {
       padding: 7px 14px;
@@ -906,32 +759,11 @@
       flex-shrink: 0;
     }
 
-    [data-theme="dark"] .glass-action-btn {
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
-    }
+    [data-theme="dark"] .glass-action-btn { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+    .glass-action-btn:hover { background: var(--ios-blue); color: #FFF; border-color: transparent; transform: scale(1.03); }
 
-    .glass-action-btn:hover {
-      background: var(--ios-blue);
-      color: #FFF;
-      border-color: transparent;
-      transform: scale(1.03);
-    }
-
-    .progress-track {
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(120, 120, 128, 0.16);
-      margin-top: 9px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--ios-blue-grad);
-      transition: width 0.12s linear;
-    }
+    .progress-track { height: 5px; border-radius: 999px; background: rgba(120, 120, 128, 0.16); margin-top: 9px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--ios-blue-grad); transition: width 0.12s linear; }
 
     /* ================= COMPOSER DOCK ================= */
     .dock-wrap {
@@ -944,14 +776,7 @@
       z-index: 11;
     }
 
-    .dock-inner {
-      max-width: 740px;
-      margin: 0 auto;
-      pointer-events: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    .dock-inner { max-width: 740px; margin: 0 auto; pointer-events: auto; display: flex; flex-direction: column; gap: 9px; }
 
     .clipboard-pill {
       align-self: flex-start;
@@ -971,15 +796,8 @@
       transition: transform 0.2s var(--spring);
     }
 
-    .clipboard-pill:hover {
-      transform: translateY(-2px);
-      color: var(--text-primary);
-    }
-
-    .clipboard-pill strong {
-      color: var(--ios-blue);
-      font-weight: 600;
-    }
+    .clipboard-pill:hover { transform: translateY(-2px); color: var(--text-primary); }
+    .clipboard-pill strong { color: var(--ios-blue); font-weight: 600; }
 
     .composer {
       display: flex;
@@ -994,11 +812,7 @@
       box-shadow: var(--glass-shadow-dock), var(--glass-highlight);
     }
 
-    .composer-tools {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .composer-tools { display: flex; align-items: center; gap: 4px; }
 
     .tool-circle {
       width: 36px;
@@ -1013,16 +827,8 @@
       transition: all 0.2s var(--spring);
     }
 
-    .tool-circle:hover {
-      background: var(--ios-blue-soft);
-      color: var(--ios-blue);
-      transform: scale(1.06);
-    }
-
-    .tool-circle svg {
-      width: 18px;
-      height: 18px;
-    }
+    .tool-circle:hover { background: var(--ios-blue-soft); color: var(--ios-blue); transform: scale(1.06); }
+    .tool-circle svg { width: 18px; height: 18px; }
 
     .composer-input {
       flex: 1;
@@ -1038,9 +844,7 @@
       max-height: 110px;
     }
 
-    .composer-input::placeholder {
-      color: var(--text-tertiary);
-    }
+    .composer-input::placeholder { color: var(--text-tertiary); }
 
     .send-circle {
       width: 38px;
@@ -1057,21 +861,11 @@
       flex-shrink: 0;
     }
 
-    .send-circle:hover {
-      transform: scale(1.06);
-      filter: brightness(1.05);
-    }
+    .send-circle:hover { transform: scale(1.06); filter: brightness(1.05); }
+    .send-circle:active { transform: scale(0.94); }
+    .send-circle svg { width: 18px; height: 18px; }
 
-    .send-circle:active {
-      transform: scale(0.94);
-    }
-
-    .send-circle svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    /* ================= DROP OVERLAY, MODALS, TOAST ================= */
+    /* ================= OVERLAYS, MODALS, PIN LOCK, TOAST ================= */
     .drop-overlay {
       position: fixed;
       inset: 0;
@@ -1084,16 +878,8 @@
       pointer-events: none;
     }
 
-    .drop-overlay.active {
-      display: grid;
-    }
-
-    .drop-box {
-      padding: 36px 48px;
-      border-radius: 30px;
-      text-align: center;
-      border: 2px dashed var(--ios-blue);
-    }
+    .drop-overlay.active { display: grid; }
+    .drop-box { padding: 36px 48px; border-radius: 30px; text-align: center; border: 2px dashed var(--ios-blue); }
 
     .modal-backdrop {
       position: fixed;
@@ -1107,36 +893,34 @@
       padding: 20px;
     }
 
-    .modal-backdrop.open {
-      display: grid;
-    }
+    .modal-backdrop.open { display: grid; }
 
     .qr-modal {
-      width: 332px;
+      width: min(360px, 92vw);
+      max-height: 90dvh;
+      overflow-y: auto;
       border-radius: 30px;
-      padding: 26px 24px 22px;
+      padding: 24px 22px 20px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
 
     .qr-box {
-      width: 192px;
-      height: 192px;
+      width: 184px;
+      height: 184px;
       border-radius: 20px;
       background: #FFFFFF;
       padding: 10px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
-    .qr-box svg {
-      width: 100%;
-      height: 100%;
-    }
+    .qr-box svg { width: 100%; height: 100%; }
 
     .qr-addr {
       font-family: var(--font-mono);
@@ -1148,19 +932,79 @@
       cursor: pointer;
     }
 
-    .lightbox-inner {
-      position: relative;
-      max-width: 92vw;
-      max-height: 88vh;
+    .shortcut-box {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(120, 120, 128, 0.09);
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .shortcut-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ios-blue);
+      list-style: none;
+    }
+
+    .shortcut-box code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: rgba(120, 120, 128, 0.14);
+      padding: 1px 5px;
+      border-radius: 5px;
+      word-break: break-all;
+    }
+
+    .pin-modal {
+      width: 320px;
+      border-radius: 30px;
+      padding: 28px 24px;
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
     }
 
-    .lightbox-inner img {
-      max-width: 90vw;
-      max-height: 78vh;
+    .pin-input {
+      width: 100%;
+      height: 46px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-active);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      letter-spacing: 0.35em;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .lightbox-stage img {
+      max-width: 82vw;
+      max-height: 76vh;
       border-radius: 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
@@ -1188,24 +1032,13 @@
       transition: all 0.24s var(--spring);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* ================= RESPONSIVE (iOS MOBILE) ================= */
+    /* ================= MOBILE ================= */
     @media (max-width: 860px) {
-      .app-shell {
-        grid-template-columns: 1fr;
-        padding: 0;
-        gap: 0;
-      }
-      .sidebar {
-        display: none;
-      }
-      .main-stage {
-        border-radius: 0;
-      }
+      .app-shell { grid-template-columns: 1fr; padding: 0; gap: 0; }
+      .sidebar { display: none; }
+      .main-stage { border-radius: 0; }
       .topbar {
         top: calc(10px + env(safe-area-inset-top));
         left: 12px;
@@ -1213,9 +1046,7 @@
         height: 50px;
         padding: 0 8px 0 16px;
       }
-      .search-pill, .status-pill {
-        display: none;
-      }
+      .search-pill, .status-pill { display: none; }
       .mobile-filters {
         display: flex;
         align-items: center;
@@ -1251,12 +1082,8 @@
         border-color: rgba(255, 255, 255, 0.3);
         box-shadow: var(--ios-blue-glow);
       }
-      .stream-scroll {
-        padding: calc(116px + env(safe-area-inset-top)) 14px 150px;
-      }
-      .dock-wrap {
-        padding: 0 12px calc(14px + env(safe-area-inset-bottom));
-      }
+      .stream-scroll { padding: calc(116px + env(safe-area-inset-top)) 14px 150px; }
+      .dock-wrap { padding: 0 12px calc(14px + env(safe-area-inset-bottom)); }
       .hover-pill {
         position: static;
         opacity: 1;
@@ -1266,9 +1093,7 @@
         align-self: flex-end;
         width: fit-content;
       }
-      .msg-group.peer .hover-pill {
-        align-self: flex-start;
-      }
+      .msg-group.peer .hover-pill { align-self: flex-start; }
     }
   </style>
 </head>
@@ -1276,7 +1101,7 @@
   <div class="wallpaper"></div>
 
   <div class="app-shell">
-    <!-- ================= FLOATING GLASS SIDEBAR ================= -->
+    <!-- ================= SIDEBAR ================= -->
     <aside class="sidebar glass">
       <div class="brand">
         <div class="brand-mark">
@@ -1311,22 +1136,22 @@
           <span class="nav-badge" id="count-text">0</span>
         </button>
 
-        <button class="nav-item" data-filter="photo" data-title="照片">
+        <button class="nav-item" data-filter="media" data-title="照片与视频">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="3"/>
             <circle cx="8.5" cy="8.5" r="1.5"/>
             <polyline points="21 15 16 10 5 21"/>
           </svg>
-          <span>照片</span>
-          <span class="nav-badge" id="count-photo">0</span>
+          <span>照片与视频</span>
+          <span class="nav-badge" id="count-media">0</span>
         </button>
 
-        <button class="nav-item" data-filter="file" data-title="文件与视频">
+        <button class="nav-item" data-filter="file" data-title="文件">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
             <polyline points="14 2 14 8 20 8"/>
           </svg>
-          <span>文件与视频</span>
+          <span>文件</span>
           <span class="nav-badge" id="count-file">0</span>
         </button>
       </nav>
@@ -1372,6 +1197,14 @@
             <input type="text" id="searchInput" placeholder="搜索记录..." />
           </div>
 
+          <button class="glass-circle-btn danger" id="clearAllBtn" title="清空页面记录（保留本地文件）">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6M14 11v6"/>
+            </svg>
+          </button>
+
           <button class="glass-circle-btn" id="qrTopBtn" title="手机扫码连接">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="7" height="7"/>
@@ -1392,19 +1225,17 @@
       <div class="mobile-filters">
         <button class="mob-pill active" data-filter="all" data-title="全部记录">全部</button>
         <button class="mob-pill" data-filter="text" data-title="文字与链接">文字</button>
-        <button class="mob-pill" data-filter="photo" data-title="照片">照片</button>
-        <button class="mob-pill" data-filter="file" data-title="文件与视频">文件</button>
+        <button class="mob-pill" data-filter="media" data-title="照片与视频">照片/视频</button>
+        <button class="mob-pill" data-filter="file" data-title="文件">文件</button>
       </div>
 
       <div class="stream-scroll" id="streamScroll">
         <div class="stream-container" id="streamContainer"></div>
       </div>
 
-      <!-- Hidden file inputs -->
       <input type="file" id="photoInput" accept="image/*,video/*" multiple hidden />
       <input type="file" id="fileInput" multiple hidden />
 
-      <!-- Floating Liquid Glass Composer -->
       <div class="dock-wrap">
         <div class="dock-inner">
           <button class="clipboard-pill" id="pasteSendBtn" type="button">
@@ -1415,7 +1246,7 @@
 
           <div class="composer">
             <div class="composer-tools">
-              <button class="tool-circle" id="pickPhotoBtn" type="button" title="发送原图 / 视频">
+              <button class="tool-circle" id="pickPhotoBtn" type="button" title="发送原图 / 视频（支持多选合并）">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="3" y="3" width="18" height="18" rx="3"/>
                   <circle cx="8.5" cy="8.5" r="1.5"/>
@@ -1447,11 +1278,11 @@
   <div class="drop-overlay" id="dropOverlay">
     <div class="drop-box glass">
       <div style="font-size:18px;font-weight:700;color:var(--ios-blue);">松手即可局域网满速发送</div>
-      <div style="font-size:13px;color:var(--text-secondary);margin-top:6px;">支持原图、视频与任意大小文件</div>
+      <div style="font-size:13px;color:var(--text-secondary);margin-top:6px;">支持多选原图聚合、视频直播与任意大文件</div>
     </div>
   </div>
 
-  <!-- QR Modal -->
+  <!-- QR + Shortcuts Modal -->
   <div class="modal-backdrop" id="qrModal">
     <div class="qr-modal glass">
       <div style="font-size:16.5px;font-weight:700;">手机扫码即连</div>
@@ -1461,27 +1292,55 @@
       <div class="qr-box" id="qrBox">加载中...</div>
       <div class="qr-addr" id="qrLanUrl" title="点击复制">—</div>
       <div class="qr-addr" id="qrLocalUrl" title="点击复制" style="opacity:0.78;">—</div>
-      <button class="glass-action-btn" id="closeQrBtn" style="width:100%;padding:10px;margin-top:4px;">关闭</button>
+
+      <details class="shortcut-box">
+        <summary>⚡️ 配置 iPhone 快捷指令（系统分享菜单直发）</summary>
+        <div style="margin-top:8px;">
+          1. 打开 iPhone「快捷指令」新建指令，开启「在共享表单中显示」。<br/>
+          2. 添加操作「获取 URL 内容」，地址填：<br/>
+          <code id="shortcutUrl" style="cursor:pointer;">—</code><br/>
+          3. 方法选 <code>POST</code>，请求体选「文件」并填入「快捷指令输入」（若启用了 PIN，再加请求头 <code>x-beam-pin</code>）。
+        </div>
+      </details>
+
+      <button class="glass-action-btn" id="closeQrBtn" style="width:100%;padding:10px;margin-top:2px;">关闭</button>
     </div>
   </div>
 
-  <!-- Image Lightbox -->
+  <!-- Optional PIN Lock Modal -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="pin-modal glass">
+      <div style="font-size:17px;font-weight:700;">输入局域网访问码</div>
+      <div style="font-size:12.5px;color:var(--text-secondary);">当前服务已开启 BEAM_PIN 保护</div>
+      <input class="pin-input" id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="••••" />
+      <button class="glass-action-btn" id="pinSubmitBtn" style="width:100%;padding:10px;">验证并进入</button>
+    </div>
+  </div>
+
+  <!-- Image Lightbox (with prev/next for photo groups) -->
   <div class="modal-backdrop" id="lightboxModal">
     <div class="lightbox-inner">
-      <img id="lightboxImg" src="" alt="预览" />
+      <div class="lightbox-stage">
+        <button class="glass-circle-btn" id="lbPrevBtn" type="button" title="上一张">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <img id="lightboxImg" src="" alt="预览" />
+        <button class="glass-circle-btn" id="lbNextBtn" type="button" title="下一张">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
       <div class="lightbox-bar glass">
         <span id="lightboxName" style="font-size:13px;font-weight:600;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+        <span id="lightboxCounter" style="font-size:12px;font-family:var(--font-mono);color:var(--text-tertiary);"></span>
         <a id="lightboxDownload" class="glass-action-btn" href="#" download>下载原图</a>
         <button class="glass-action-btn" id="closeLightboxBtn" type="button">关闭</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
   <div class="toast glass" id="toast"></div>
 
   <script>
-    // ================= DEVICE & STATE =================
     function detectDeviceName() {
       const ua = navigator.userAgent || '';
       if (/iPhone/i.test(ua)) return 'iPhone';
@@ -1496,20 +1355,25 @@
     const CURRENT_DEVICE = detectDeviceName();
     const IS_MOBILE = /iPhone|iPad|Android/i.test(navigator.userAgent || '');
     const IS_LOCAL_HOST = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-    let serverPlatform = 'darwin';
 
+    let serverPlatform = 'darwin';
     let allMessages = [];
-    let activeUploads = []; // { tempId, fileName, loaded, total, speed, device }
+    let activeUploads = [];
     let currentFilter = 'all';
     let searchQuery = '';
     let toastTimer = null;
+    let lightboxList = [];
+    let lightboxIdx = 0;
 
     const $ = id => document.getElementById(id);
     const streamScroll = $('streamScroll');
     const streamContainer = $('streamContainer');
     const msgInput = $('msgInput');
 
-    // ================= UTILS =================
+    if (IS_MOBILE && !window.isSecureContext) {
+      $('pasteSendBtn').style.display = 'none';
+    }
+
     function showToast(text) {
       const el = $('toast');
       el.textContent = text;
@@ -1542,8 +1406,9 @@
     function formatDayLabel(ts) {
       const d = new Date(ts);
       const now = new Date();
-      const sameDay = d.toDateString() === now.toDateString();
-      return sameDay ? `今天 ${formatTime(ts)}` : `${d.getMonth() + 1}月${d.getDate()}日 ${formatTime(ts)}`;
+      return d.toDateString() === now.toDateString()
+        ? `今天 ${formatTime(ts)}`
+        : `${d.getMonth() + 1}月${d.getDate()}日 ${formatTime(ts)}`;
     }
 
     function extBadge(fileName) {
@@ -1556,6 +1421,10 @@
       if (['MP4', 'MOV', 'WEBM', 'MKV', 'M4V'].includes(ext)) return 'vid';
       if (['PDF'].includes(ext)) return 'pdf';
       return '';
+    }
+
+    function isMediaMsg(m) {
+      return m.kind === 'photo' || m.kind === 'photo_group' || m.kind === 'video';
     }
 
     async function copyText(text) {
@@ -1584,24 +1453,19 @@
 
     function scrollToBottom(smooth = true) {
       requestAnimationFrame(() => {
-        streamScroll.scrollTo({
-          top: streamScroll.scrollHeight,
-          behavior: smooth ? 'smooth' : 'auto'
-        });
+        streamScroll.scrollTo({ top: streamScroll.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
       });
     }
 
-    // ================= RENDER =================
     function updateCounts() {
       $('count-all').textContent = allMessages.length;
       $('count-text').textContent = allMessages.filter(m => m.kind === 'text').length;
-      $('count-photo').textContent = allMessages.filter(m => m.kind === 'photo').length;
+      $('count-media').textContent = allMessages.filter(isMediaMsg).length;
       $('count-file').textContent = allMessages.filter(m => m.kind === 'file').length;
     }
 
     function renderDevices(devices) {
-      const list = $('devicesList');
-      list.innerHTML = devices.map(d => {
+      $('devicesList').innerHTML = devices.map(d => {
         const icon = d.kind === 'phone'
           ? '<rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/>'
           : '<rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="17" cy="12" r="1"/>';
@@ -1614,27 +1478,24 @@
               <div class="device-name">${escapeHtml(d.name)}</div>
               <div class="device-sub">${escapeHtml(d.role)}</div>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
     function renderTextContent(text) {
       const urlRegex = /(https?:\/\/[^\s]+)/g;
       const urls = text.match(urlRegex) || [];
-      const linked = escapeHtml(text).replace(urlRegex, url => {
-        return `<a class="inline-url" href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
-      });
-
+      const linked = escapeHtml(text).replace(urlRegex, url =>
+        `<a class="inline-url" href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`
+      );
       let preview = '';
       if (urls.length > 0) {
         try {
           const u = new URL(urls[0]);
           const host = u.hostname.replace(/^www\./, '');
-          const letter = (host[0] || 'L').toUpperCase();
           preview = `
             <a class="link-card" href="${escapeHtml(urls[0])}" target="_blank" rel="noopener noreferrer">
-              <div class="link-icon">${escapeHtml(letter)}</div>
+              <div class="link-icon">${escapeHtml((host[0] || 'L').toUpperCase())}</div>
               <div style="min-width:0;">
                 <div class="link-title">${escapeHtml(host)}</div>
                 <div class="link-url">${escapeHtml(urls[0])}</div>
@@ -1645,13 +1506,58 @@
       return linked + preview;
     }
 
+    function renderPhotoGroupCard(msg) {
+      const items = msg.kind === 'photo_group' ? msg.items : [msg];
+      const count = items.length;
+      const gridClass = count === 1 ? 'count-1' : count === 2 ? 'count-2' : count === 3 ? 'count-3' : 'count-many';
+      const visible = items.slice(0, 9);
+      const extra = count - visible.length;
+      const totalSize = msg.totalSize || items.reduce((s, it) => s + (it.size || 0), 0);
+      const revealLabel = serverPlatform === 'darwin' ? '在访达显示' : '打开目录';
+
+      const tiles = visible.map((it, idx) => {
+        const ext = extBadge(it.fileName);
+        const firstCls = count === 3 && idx === 0 ? 'first' : '';
+        const showMore = extra > 0 && idx === visible.length - 1;
+        return `
+          <div class="photo-tile ${firstCls}" data-act="preview" data-id="${msg.id}" data-idx="${idx}">
+            ${count <= 3 ? `<span class="photo-badge">${escapeHtml(ext)} · ${formatBytes(it.size)}</span>` : ''}
+            <img src="${it.thumbUrl || it.url}" alt="${escapeHtml(it.fileName)}" loading="lazy" />
+            ${showMore ? `<div class="more-overlay">+${extra}</div>` : ''}
+          </div>`;
+      }).join('');
+
+      const footerTitle = count === 1 ? escapeHtml(items[0].fileName) : `${count} 张原图 · 未压缩`;
+      const downloadBtn = count === 1
+        ? `<a class="pill-act" href="${items[0].url}?download=1" download="${escapeHtml(items[0].fileName)}">下载原图</a>`
+        : `<button class="pill-act" data-act="download-all" data-id="${msg.id}">下载全部 (${count})</button>`;
+
+      return `
+        <div class="msg-card photo-card glass-card">
+          <div class="photo-grid ${gridClass}">${tiles}</div>
+          <div class="photo-footer">
+            <span class="photo-name">${footerTitle}</span>
+            <span class="photo-footer-meta">${formatBytes(totalSize)}</span>
+          </div>
+          <div class="hover-pill">
+            ${downloadBtn}
+            ${IS_LOCAL_HOST ? `<button class="pill-act" data-act="reveal" data-id="${msg.id}">${revealLabel}</button>` : ''}
+            <button class="pill-act" data-act="remove" data-id="${msg.id}" title="仅从列表移除，保留本地文件">移出记录</button>
+            <button class="pill-act danger" data-act="purge" data-id="${msg.id}" title="同时删除本地文件">彻底删除</button>
+          </div>
+        </div>`;
+    }
+
     function renderStream() {
       updateCounts();
       const q = searchQuery.trim().toLowerCase();
       const filtered = allMessages.filter(m => {
-        if (currentFilter !== 'all' && m.kind !== currentFilter) return false;
+        if (currentFilter === 'text' && m.kind !== 'text') return false;
+        if (currentFilter === 'media' && !isMediaMsg(m)) return false;
+        if (currentFilter === 'file' && m.kind !== 'file') return false;
         if (!q) return true;
         if (m.kind === 'text') return (m.text || '').toLowerCase().includes(q);
+        if (m.kind === 'photo_group') return m.items.some(it => (it.fileName || '').toLowerCase().includes(q));
         return (m.fileName || '').toLowerCase().includes(q);
       });
 
@@ -1665,12 +1571,13 @@
             </div>
             <div class="empty-title">${q ? '没有匹配的记录' : '局域网传输已就绪'}</div>
             <div class="empty-desc">
-              ${q ? '试试换个关键词搜索' : '发送文字、粘贴截图，或直接拖入照片与文件。<br/>点右上角二维码用 iPhone 扫码即可实时互传。'}
+              ${q ? '试试换个关键词搜索' : '发送文字、粘贴截图，或直接拖入照片、视频与文件。<br/>点右上角二维码用手机扫码即可实时互传。'}
             </div>
           </div>`;
         return;
       }
 
+      const revealLabel = serverPlatform === 'darwin' ? '在访达显示' : '打开目录';
       let html = '';
       let lastTimeChip = 0;
 
@@ -1694,29 +1601,33 @@
                 <div class="text-bubble">${renderTextContent(msg.text)}</div>
                 <div class="hover-pill">
                   <button class="pill-act" data-act="copy" data-id="${msg.id}">复制</button>
-                  <button class="pill-act danger" data-act="delete" data-id="${msg.id}">删除</button>
+                  <button class="pill-act danger" data-act="remove" data-id="${msg.id}">删除</button>
                 </div>
               </div>
             </div>`;
-        } else if (msg.kind === 'photo') {
-          const ext = extBadge(msg.fileName);
-          const sec = msg.elapsedMs ? `${(msg.elapsedMs / 1000).toFixed(1)}s` : '';
+        } else if (msg.kind === 'photo' || msg.kind === 'photo_group') {
           html += `
             <div class="msg-group ${side}" data-id="${msg.id}">
               <div class="msg-meta">${meta}</div>
-              <div class="msg-card photo-card glass-card">
-                <div class="photo-frame" data-act="preview" data-id="${msg.id}">
-                  <span class="photo-badge">${escapeHtml(ext)} · ${formatBytes(msg.size)}</span>
-                  <img src="${msg.url}" alt="${escapeHtml(msg.fileName)}" loading="lazy" />
+              ${renderPhotoGroupCard(msg)}
+            </div>`;
+        } else if (msg.kind === 'video') {
+          html += `
+            <div class="msg-group ${side}" data-id="${msg.id}">
+              <div class="msg-meta">${meta}</div>
+              <div class="msg-card video-card glass-card">
+                <div class="video-wrap">
+                  <video controls playsinline preload="metadata" src="${msg.url}"></video>
                 </div>
                 <div class="photo-footer">
                   <span class="photo-name">${escapeHtml(msg.fileName)}</span>
-                  <span class="photo-footer-meta">${sec ? `${sec} 到达` : '原图'}</span>
+                  <span class="photo-footer-meta">${formatBytes(msg.size)}</span>
                 </div>
                 <div class="hover-pill">
-                  <a class="pill-act" href="${msg.url}?download=1" download="${escapeHtml(msg.fileName)}" style="text-decoration:none;">下载原图</a>
-                  ${IS_LOCAL_HOST ? `<button class="pill-act" data-act="reveal" data-id="${msg.id}">${serverPlatform === 'darwin' ? '在访达显示' : '打开所在目录'}</button>` : ''}
-                  <button class="pill-act danger" data-act="delete" data-id="${msg.id}">删除</button>
+                  <a class="pill-act" href="${msg.url}?download=1" download="${escapeHtml(msg.fileName)}">下载视频</a>
+                  ${IS_LOCAL_HOST ? `<button class="pill-act" data-act="reveal" data-id="${msg.id}">${revealLabel}</button>` : ''}
+                  <button class="pill-act" data-act="remove" data-id="${msg.id}">移出记录</button>
+                  <button class="pill-act danger" data-act="purge" data-id="${msg.id}">彻底删除</button>
                 </div>
               </div>
             </div>`;
@@ -1738,15 +1649,15 @@
                 </div>
                 <a class="glass-action-btn" href="${msg.url}?download=1" download="${escapeHtml(msg.fileName)}">下载</a>
                 <div class="hover-pill">
-                  ${IS_LOCAL_HOST ? `<button class="pill-act" data-act="reveal" data-id="${msg.id}">${serverPlatform === 'darwin' ? '在访达显示' : '打开所在目录'}</button>` : ''}
-                  <button class="pill-act danger" data-act="delete" data-id="${msg.id}">删除</button>
+                  ${IS_LOCAL_HOST ? `<button class="pill-act" data-act="reveal" data-id="${msg.id}">${revealLabel}</button>` : ''}
+                  <button class="pill-act" data-act="remove" data-id="${msg.id}">移出记录</button>
+                  <button class="pill-act danger" data-act="purge" data-id="${msg.id}">彻底删除</button>
                 </div>
               </div>
             </div>`;
         }
       }
 
-      // Render active upload progress cards
       for (const up of activeUploads) {
         const pct = up.total > 0 ? Math.min(100, Math.round((up.loaded / up.total) * 100)) : 0;
         const ext = extBadge(up.fileName);
@@ -1773,6 +1684,43 @@
       streamContainer.innerHTML = html;
     }
 
+    // ================= LIGHTBOX =================
+    function openLightbox(items, startIndex = 0) {
+      lightboxList = items;
+      lightboxIdx = startIndex;
+      updateLightbox();
+      $('lightboxModal').classList.add('open');
+    }
+
+    function updateLightbox() {
+      const it = lightboxList[lightboxIdx];
+      if (!it) return;
+      $('lightboxImg').src = it.previewUrl || it.url;
+      $('lightboxName').textContent = it.fileName;
+      $('lightboxDownload').href = `${it.url}?download=1`;
+      $('lightboxDownload').download = it.fileName;
+      const multi = lightboxList.length > 1;
+      $('lbPrevBtn').style.display = multi ? 'grid' : 'none';
+      $('lbNextBtn').style.display = multi ? 'grid' : 'none';
+      $('lightboxCounter').textContent = multi ? `${lightboxIdx + 1} / ${lightboxList.length}` : '';
+    }
+
+    $('lbPrevBtn').addEventListener('click', () => {
+      lightboxIdx = (lightboxIdx - 1 + lightboxList.length) % lightboxList.length;
+      updateLightbox();
+    });
+    $('lbNextBtn').addEventListener('click', () => {
+      lightboxIdx = (lightboxIdx + 1) % lightboxList.length;
+      updateLightbox();
+    });
+
+    window.addEventListener('keydown', e => {
+      if (!$('lightboxModal').classList.contains('open')) return;
+      if (e.key === 'Escape') $('lightboxModal').classList.remove('open');
+      if (e.key === 'ArrowLeft' && lightboxList.length > 1) $('lbPrevBtn').click();
+      if (e.key === 'ArrowRight' && lightboxList.length > 1) $('lbNextBtn').click();
+    });
+
     // ================= ACTIONS =================
     async function sendTextMessage(rawText) {
       const text = (rawText ?? msgInput.value).trim();
@@ -1787,91 +1735,113 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text, device: CURRENT_DEVICE })
         });
-        if (!res.ok) throw new Error('发送失败');
-      } catch (e) {
+        if (!res.ok) throw new Error();
+      } catch {
         showToast('发送失败，请检查网络连接');
       }
     }
 
-    function uploadFile(file) {
-      if (!file) return;
-      const tempId = `${Date.now()}_${Math.random()}`;
-      const record = { tempId, fileName: file.name || `截图_${Date.now()}.png`, loaded: 0, total: file.size, speed: '' };
-      activeUploads.push(record);
-      renderStream();
-      scrollToBottom();
-
-      const xhr = new XMLHttpRequest();
-      const startTime = Date.now();
-      xhr.open('POST', '/api/upload');
-      xhr.setRequestHeader('x-file-name', encodeURIComponent(record.fileName));
-      xhr.setRequestHeader('x-device', encodeURIComponent(CURRENT_DEVICE));
-      xhr.setRequestHeader('x-mime-type', file.type || 'application/octet-stream');
-
-      xhr.upload.onprogress = e => {
-        if (!e.lengthComputable) return;
-        record.loaded = e.loaded;
-        record.total = e.total;
-        const elapsed = Math.max(0.1, (Date.now() - startTime) / 1000);
-        record.speed = `${formatBytes(e.loaded / elapsed)}/s`;
+    function uploadFile(file, batchId = null) {
+      return new Promise(resolve => {
+        if (!file) return resolve();
+        const tempId = `${Date.now()}_${Math.random()}`;
+        const record = { tempId, fileName: file.name || `截图_${Date.now()}.png`, loaded: 0, total: file.size, speed: '' };
+        activeUploads.push(record);
         renderStream();
-      };
+        scrollToBottom();
 
-      const cleanup = () => {
-        activeUploads = activeUploads.filter(u => u.tempId !== tempId);
-        renderStream();
-      };
+        const xhr = new XMLHttpRequest();
+        const startTime = Date.now();
+        xhr.open('POST', '/api/upload');
+        xhr.setRequestHeader('x-file-name', encodeURIComponent(record.fileName));
+        xhr.setRequestHeader('x-device', encodeURIComponent(CURRENT_DEVICE));
+        xhr.setRequestHeader('x-mime-type', file.type || 'application/octet-stream');
+        if (batchId) xhr.setRequestHeader('x-batch-id', batchId);
 
-      xhr.onload = () => {
-        cleanup();
-        if (xhr.status >= 200 && xhr.status < 300) {
-          showToast(`已发送 ${record.fileName}`);
-        } else {
-          showToast('上传失败');
-        }
-      };
+        xhr.upload.onprogress = e => {
+          if (!e.lengthComputable) return;
+          record.loaded = e.loaded;
+          record.total = e.total;
+          const elapsed = Math.max(0.1, (Date.now() - startTime) / 1000);
+          record.speed = `${formatBytes(e.loaded / elapsed)}/s`;
+          renderStream();
+        };
 
-      xhr.onerror = () => {
-        cleanup();
-        showToast('网络中断，上传失败');
-      };
+        const done = ok => {
+          activeUploads = activeUploads.filter(u => u.tempId !== tempId);
+          renderStream();
+          if (!ok) showToast(`上传失败：${record.fileName}`);
+          resolve();
+        };
 
-      xhr.send(file);
+        xhr.onload = () => done(xhr.status >= 200 && xhr.status < 300);
+        xhr.onerror = () => done(false);
+        xhr.send(file);
+      });
     }
 
-    function handleFiles(fileList) {
-      for (const f of Array.from(fileList || [])) {
-        uploadFile(f);
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (files.length === 0) return;
+      const imageFiles = files.filter(f => (f.type || '').startsWith('image/') || /\.(jpg|jpeg|png|gif|webp|heic|heif|avif)$/i.test(f.name));
+      const batchId = imageFiles.length >= 2 ? `batch_${Date.now()}_${Math.random().toString(36).slice(2, 7)}` : null;
+
+      // Upload sequentially for batch photos so server merges cleanly in order
+      for (const f of files) {
+        const isImg = imageFiles.includes(f);
+        if (isImg && batchId) {
+          await uploadFile(f, batchId);
+        } else {
+          uploadFile(f, null);
+        }
       }
     }
 
-    // Event delegation on stream
     streamContainer.addEventListener('click', async e => {
       const btn = e.target.closest('[data-act]');
       if (!btn) return;
-      const act = btn.dataset.act;
-      const id = btn.dataset.id;
+      const { act, id, idx } = btn.dataset;
       const msg = allMessages.find(m => m.id === id);
       if (!msg) return;
 
       if (act === 'copy') {
         await copyText(msg.text || '');
-      } else if (act === 'delete') {
+      } else if (act === 'remove') {
         await fetch(`/api/messages/${encodeURIComponent(id)}`, { method: 'DELETE' });
-        showToast('已删除');
+        showToast(msg.kind === 'text' ? '已删除' : '已移出记录（本地文件已保留）');
+      } else if (act === 'purge') {
+        if (!confirm('确定彻底删除？这会同时删除电脑硬盘里的原始文件。')) return;
+        await fetch(`/api/messages/${encodeURIComponent(id)}?deleteFiles=1`, { method: 'DELETE' });
+        showToast('已彻底删除本地文件');
       } else if (act === 'reveal') {
         await fetch(`/api/messages/${encodeURIComponent(id)}/reveal`, { method: 'POST' });
         showToast(serverPlatform === 'darwin' ? '已在访达中显示' : '已打开所在文件夹');
       } else if (act === 'preview') {
-        $('lightboxImg').src = msg.url;
-        $('lightboxName').textContent = msg.fileName;
-        $('lightboxDownload').href = `${msg.url}?download=1`;
-        $('lightboxDownload').download = msg.fileName;
-        $('lightboxModal').classList.add('open');
+        const items = msg.kind === 'photo_group' ? msg.items : [msg];
+        openLightbox(items, Number(idx || 0));
+      } else if (act === 'download-all') {
+        const items = msg.items || [];
+        items.forEach((it, i) => {
+          setTimeout(() => {
+            const a = document.createElement('a');
+            a.href = `${it.url}?download=1`;
+            a.download = it.fileName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          }, i * 220);
+        });
+        showToast(`开始下载 ${items.length} 张原图`);
       }
     });
 
-    // Composer events
+    $('clearAllBtn').addEventListener('click', async () => {
+      if (allMessages.length === 0) return showToast('当前没有记录');
+      if (!confirm('清空当前页面上的所有传输记录？（已保存到电脑的本地文件会被保留）')) return;
+      await fetch('/api/messages', { method: 'DELETE' });
+      showToast('已清空记录，本地文件已保留');
+    });
+
     $('sendBtn').addEventListener('click', () => sendTextMessage());
 
     msgInput.addEventListener('input', () => {
@@ -1891,7 +1861,6 @@
     $('photoInput').addEventListener('change', e => { handleFiles(e.target.files); e.target.value = ''; });
     $('fileInput').addEventListener('change', e => { handleFiles(e.target.files); e.target.value = ''; });
 
-    // Paste screenshot or file anywhere
     window.addEventListener('paste', e => {
       const items = e.clipboardData?.items || [];
       const files = [];
@@ -1907,7 +1876,6 @@
       }
     });
 
-    // Clipboard quick-send button
     $('pasteSendBtn').addEventListener('click', async () => {
       try {
         if (navigator.clipboard?.readText) {
@@ -1919,10 +1887,9 @@
         }
       } catch {}
       msgInput.focus();
-      showToast('请直接按 ⌘V 或长按粘贴发送');
+      showToast('请直接按 ⌘V 粘贴发送');
     });
 
-    // Drag & Drop anywhere
     let dragDepth = 0;
     const dropOverlay = $('dropOverlay');
     window.addEventListener('dragenter', e => {
@@ -1931,7 +1898,7 @@
         dropOverlay.classList.add('active');
       }
     });
-    window.addEventListener('dragover', e => { e.preventDefault(); });
+    window.addEventListener('dragover', e => e.preventDefault());
     window.addEventListener('dragleave', () => {
       dragDepth = Math.max(0, dragDepth - 1);
       if (dragDepth === 0) dropOverlay.classList.remove('active');
@@ -1943,7 +1910,6 @@
       if (e.dataTransfer?.files?.length) handleFiles(e.dataTransfer.files);
     });
 
-    // Filter & Search
     const filterButtons = document.querySelectorAll('[data-filter]');
     filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1959,7 +1925,6 @@
       renderStream();
     });
 
-    // Theme Toggle
     const root = document.documentElement;
     const savedTheme = localStorage.getItem('beam-theme');
     if (savedTheme) root.setAttribute('data-theme', savedTheme);
@@ -1969,7 +1934,6 @@
       localStorage.setItem('beam-theme', next);
     });
 
-    // Modals
     const qrModal = $('qrModal');
     const openQr = () => qrModal.classList.add('open');
     const closeQr = () => qrModal.classList.remove('open');
@@ -1980,13 +1944,35 @@
 
     $('qrLanUrl').addEventListener('click', () => copyText($('qrLanUrl').textContent));
     $('qrLocalUrl').addEventListener('click', () => copyText($('qrLocalUrl').textContent));
+    $('shortcutUrl').addEventListener('click', () => copyText($('shortcutUrl').textContent));
 
     const lightboxModal = $('lightboxModal');
     $('closeLightboxBtn').addEventListener('click', () => lightboxModal.classList.remove('open'));
     lightboxModal.addEventListener('click', e => { if (e.target === lightboxModal) lightboxModal.classList.remove('open'); });
 
-    // ================= INIT & SSE =================
-    async function boot() {
+    // ================= PIN AUTH & BOOT =================
+    async function submitPin() {
+      const pin = $('pinInput').value.trim();
+      if (!pin) return;
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin })
+      });
+      if (res.ok) {
+        $('pinModal').classList.remove('open');
+        await startApp();
+      } else {
+        showToast('访问码错误，请重试');
+        $('pinInput').value = '';
+        $('pinInput').focus();
+      }
+    }
+
+    $('pinSubmitBtn').addEventListener('click', submitPin);
+    $('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') submitPin(); });
+
+    async function startApp() {
       const [infoRes, msgRes] = await Promise.all([
         fetch('/api/info'),
         fetch('/api/messages')
@@ -1999,21 +1985,21 @@
       $('qrBox').innerHTML = info.qrSvg;
       $('qrLanUrl').textContent = info.lanUrl;
       $('qrLocalUrl').textContent = info.localUrl;
+      $('shortcutUrl').textContent = `${info.lanUrl}/api/share`;
       renderDevices(info.devices || []);
 
       allMessages = data.messages || [];
       renderStream();
       scrollToBottom(false);
 
-      // Connect SSE
       const clientId = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}_${Math.random().toString(36).slice(2)}`);
-      const isHostTab = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-      const es = new EventSource(`/api/events?device=${encodeURIComponent(CURRENT_DEVICE)}&clientId=${encodeURIComponent(clientId)}&host=${isHostTab ? '1' : '0'}`);
+      const es = new EventSource(`/api/events?device=${encodeURIComponent(CURRENT_DEVICE)}&clientId=${encodeURIComponent(clientId)}&host=${IS_LOCAL_HOST ? '1' : '0'}`);
       window.addEventListener('pagehide', () => {
         if (navigator.sendBeacon) {
           navigator.sendBeacon(`/api/client-leave?clientId=${encodeURIComponent(clientId)}`);
         }
       });
+
       es.addEventListener('open', () => {
         $('statusPill').classList.remove('offline');
         $('statusText').textContent = '局域网直连';
@@ -2022,9 +2008,7 @@
         $('statusPill').classList.add('offline');
         $('statusText').textContent = '重连中...';
       });
-      es.addEventListener('devices', e => {
-        renderDevices(JSON.parse(e.data));
-      });
+      es.addEventListener('devices', e => renderDevices(JSON.parse(e.data)));
       es.addEventListener('message', e => {
         const msg = JSON.parse(e.data);
         if (!allMessages.some(m => m.id === msg.id)) {
@@ -2033,11 +2017,33 @@
           scrollToBottom();
         }
       });
+      es.addEventListener('message_update', e => {
+        const updated = JSON.parse(e.data);
+        const idx = allMessages.findIndex(m => m.id === updated.id);
+        if (idx >= 0) allMessages[idx] = updated;
+        else allMessages.push(updated);
+        renderStream();
+      });
       es.addEventListener('delete', e => {
         const { id } = JSON.parse(e.data);
         allMessages = allMessages.filter(m => m.id !== id);
         renderStream();
       });
+      es.addEventListener('clear', () => {
+        allMessages = [];
+        renderStream();
+      });
+    }
+
+    async function boot() {
+      const authRes = await fetch('/api/auth');
+      const auth = await authRes.json();
+      if (auth.pinRequired && !auth.authorized) {
+        $('pinModal').classList.add('open');
+        $('pinInput').focus();
+        return;
+      }
+      await startApp();
     }
 
     boot();
