@@ -94,7 +94,8 @@ function guessMime(fileName, headerMime) {
     '.m4v': 'video/x-m4v', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4',
     '.wav': 'audio/wav', '.pdf': 'application/pdf', '.zip': 'application/zip',
     '.txt': 'text/plain; charset=utf-8', '.json': 'application/json',
-    '.md': 'text/markdown; charset=utf-8'
+    '.md': 'text/markdown; charset=utf-8', '.markdown': 'text/markdown; charset=utf-8',
+    '.mdown': 'text/markdown; charset=utf-8'
   };
   return map[ext] || 'application/octet-stream';
 }
