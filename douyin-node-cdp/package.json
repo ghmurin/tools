@@ -1,0 +1,13 @@
+{
+  "name": "douyin-node-cdp",
+  "version": "1.0.0",
+  "description": "Pure Node.js Douyin highest-quality & original-video resolver via Chrome DevTools Protocol (CDP), zero npm dependencies.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

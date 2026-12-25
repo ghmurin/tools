@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>抖音原片解析 · Node CDP</title>
+<style>
+:root{color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;color:#222;background:#faf9f6}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:1060px;margin:48px auto;padding:0 24px}
+header{border-top:3px solid #222;border-bottom:1px solid #bbb;padding:16px 0 22px}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#666}
+h1{font-family:Georgia,"Songti SC",serif;font-size:34px;margin:10px 0}
+p{color:#666;line-height:1.75;font-size:14px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid #ddd;flex-wrap:wrap}
+.bar-info{flex:1;min-width:260px}
+.bar-info strong{font-size:14px;font-weight:600}
+.bar-info p{font-size:12px;margin:6px 0 0;word-break:break-all}
+.bar-ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=text]{border:1px solid #bdbdbd;background:#fff;padding:7px 10px;font:12px monospace;border-radius:2px;width:240px}
+.tip{background:#f3f1ec;border-left:3px solid #555;padding:12px 14px;margin:14px 0 0;font-size:12px;line-height:1.85;color:#444}
+.tip code{background:#e5e2da;padding:1px 5px;border-radius:2px;font-family:ui-monospace,Menlo,Consolas,monospace}
+form{padding:22px 0}
+label{font-size:14px}
+textarea{display:block;margin:10px 0 12px;width:100%;height:112px;padding:12px;border:1px solid #bdbdbd;background:#fff;font:inherit;font-size:14px;resize:vertical;border-radius:2px}
+button{cursor:pointer;border:1px solid #bbb;background:#fff;padding:7px 13px;color:inherit;font:inherit;font-size:13px;border-radius:2px}
+button.primary{background:#222;color:#fff;border-color:#222}
+button:disabled{opacity:.5;cursor:wait}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.actions label{font-size:13px;color:#555;display:flex;align-items:center;gap:6px;cursor:pointer}
+#status{padding:14px 0;border-top:1px solid #ddd;font-size:14px;line-height:1.7;min-height:50px}
+.toolbar{display:flex;justify-content:flex-end;gap:10px;margin:8px 0 14px}
+.card{border:1px solid #ddd;background:#fff;padding:20px;margin-bottom:20px;border-radius:3px}
+.card.error{border-left:3px solid #9a4d22}
+.card h2{font-size:18px;line-height:1.6;font-weight:500;margin:0 0 6px}
+.meta{font-size:12px;color:#777;margin-bottom:14px}
+.scroll{overflow:auto}
+table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #e6e4de;white-space:normal}
+th{font-weight:500;font-size:12px;color:#777;background:#f5f4f0}
+tr.recommended td{background:#f4faf5}
+.pill{display:inline-block;margin-left:6px;padding:1px 6px;font-size:11px;border-radius:2px;background:#2f6b3b;color:#fff;vertical-align:middle}
+.urlrow td{padding:0 10px 14px;background:transparent !important}
+.urls{display:grid;gap:7px}
+.urlitem{display:flex;align-items:center;gap:8px;min-width:0}
+.urlitem a.link{color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;font:11px monospace}
+.urlitem button,.urlitem a.btn{flex:none;padding:5px 9px;font-size:11px;text-decoration:none;border:1px solid #bbb;border-radius:2px;color:#222;background:#fff}
+.urlitem button.dl,.urlitem a.btn.dl{background:#222;color:#fff;border-color:#222}
+.urlitem button.dl.rec,.urlitem a.btn.dl.rec{background:#2f6b3b;border-color:#2f6b3b}
+.inline-dl{margin-top:8px;padding:10px 12px;background:#f6f5f1;border:1px solid #e4e2dc;border-radius:2px;font-size:12px}
+.inline-dl-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.inline-dl-bar{height:6px;background:#e2e0da;border-radius:3px;overflow:hidden;margin-bottom:6px}
+.inline-dl-fill{height:100%;background:#2f6b3b;transition:width .2s linear}
+.inline-dl-fill.err{background:#9a4d22}
+.inline-dl-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#666}
+.inline-dl-foot button{padding:3px 8px;font-size:11px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:12px}
+.imgcard{border:1px solid #e3e1db;border-radius:2px;padding:8px;display:flex;flex-direction:column;gap:8px;background:#faf9f6}
+.imgcard img{width:100%;height:200px;object-fit:cover;background:#eee;border-radius:2px}
+.imgcard .imgmeta{font-size:11px;color:#666}
+.imgcard .imgactions{display:flex;gap:6px}
+.imgcard .imgactions button{flex:1;padding:5px 6px;font-size:11px;border:1px solid #bbb;border-radius:2px;color:#222;background:#fff}
+.imgcard .imgactions button.dl{background:#222;color:#fff;border-color:#222}
+.ok{color:#2f6b3b;font-weight:500}
+.fail{color:#9a4d22;font-weight:500}
+details{margin:14px 0 0;color:#777;font-size:12px}
+pre{white-space:pre-wrap;word-break:break-all;line-height:1.7}
+.foot{border-top:1px solid #bbb;margin-top:34px;padding-top:12px;font-size:12px;color:#888}
+</style>
+<main>
+  <header>
+    <div class="eyebrow">PURE NODE.JS / CHROME CDP</div>
+    <h1>抖音原片解析</h1>
+    <p>纯 Node.js（零依赖），支持最高画质 / 原片探测、抖音图文原图与批量解析。点击下载直接调用 8 线程 IDM 分片引擎保存到本地。</p>
+  </header>
+
+  <section class="bar">
+    <div class="bar-info">
+      <strong>本机浏览器连接</strong>
+      <p id="chrome-status">正在检测本机 Chrome 调试端口…</p>
+    </div>
+    <div class="bar-ctrl">
+      <input id="cdp-url" type="text" value="http://127.0.0.1:9222" aria-label="Chrome CDP 地址">
+      <button id="check-chrome" type="button">重新检测</button>
+      <button id="launch-managed" type="button">启动独立窗口模式</button>
+      <button id="stop-managed" type="button" hidden>关闭独立窗口</button>
+    </div>
+  </section>
+
+  <div id="chrome-tip" class="tip" hidden>
+    <strong>未检测到 Chrome 调试连接，任选一种方式即可使用：</strong><br>
+    1. <b>复用日常 Chrome（推荐，零重复登录）</b>：在当前 Chrome 地址栏打开 <code>chrome://inspect/#remote-debugging</code> 勾选开启；若 macOS 提示权限不足，可直接粘贴 <code>ws://127.0.0.1:9222/devtools/browser/...</code> 地址，或在「系统设置 → 隐私与安全性」允许终端访问其他 App 数据。<br>
+    2. <b>最省心兜底</b>：直接点右上角 <b>「启动独立窗口模式」</b>，由工具自动拉起独立 Chrome（登录一次后持久化保存，不依赖系统权限）。
+  </div>
+
+  <form id="form">
+    <label for="input">粘贴抖音分享链接、分享口令或作品 ID（支持一次粘贴多条批量解析，最多 20 条）</label>
+    <textarea id="input" placeholder="https://v.douyin.com/…&#10;支持粘贴多条链接或整段分享口令" required></textarea>
+    <div class="actions">
+      <label><input id="foreground" type="checkbox"> 前台打开标签页（遇到滑块验证时勾选，可手动完成验证）</label>
+      <button class="primary" id="submit" type="submit">解析最高画质 / 原片 →</button>
+    </div>
+  </form>
+
+  <div id="status" role="status" aria-live="polite">等待分享链接。</div>
+
+  <section id="results-wrap" hidden>
+    <div class="toolbar">
+      <button id="export-json" type="button">导出全部结果 JSON</button>
+    </div>
+    <div id="results"></div>
+  </section>
+
+  <div class="foot">纯 Node.js 22+ 标准库实现 · 8 线程分片直写 ~/Downloads/douyin-downloads · 仅供个人学习研究与备份自有内容</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'douyin_node_cdp_url';
+let lastJob = null;
+
+const savedUrl = localStorage.getItem(STORAGE_KEY);
+if (savedUrl) $('cdp-url').value = savedUrl;
+
+function cell(row, text) {
+  const td = document.createElement('td');
+  td.textContent = text;
+  row.append(td);
+  return td;
+}
+
+function fmtBytes(n) {
+  if (!n) return '0 B';
+  if (n >= 1073741824) return (n / 1073741824).toFixed(2) + ' GB';
+  if (n >= 1048576) return (n / 1048576).toFixed(2) + ' MB';
+  if (n >= 1024) return (n / 1024).toFixed(1) + ' KB';
+  return n + ' B';
+}
+
+function makeCopyBtn(text) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = '复制链接';
+  b.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      b.textContent = '已复制';
+      setTimeout(() => (b.textContent = '复制链接'), 1500);
+    } catch {
+      $('status').textContent = '复制失败，请右键链接复制。';
+    }
+  };
+  return b;
+}
+
+async function runInlineDownload(payload, hostEl, triggerBtn) {
+  triggerBtn.disabled = true;
+  let box = hostEl.querySelector('.inline-dl');
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'inline-dl';
+    hostEl.append(box);
+  }
+  box.textContent = '正在启动 8 线程极速下载…';
+
+  try {
+    const r = await fetch('/api/downloads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...payload, concurrency: 8 }),
+    });
+    const data = await r.json();
+    if (!r.ok || !data.ok) throw new Error(data.error || '启动下载失败');
+    const taskId = data.task.id;
+
+    while (true) {
+      const lr = await fetch('/api/downloads');
+      const ld = await lr.json();
+      const t = (ld.tasks || []).find((x) => x.id === taskId);
+      if (!t) break;
+
+      box.replaceChildren();
+      const top = document.createElement('div');
+      top.className = 'inline-dl-top';
+      const left = document.createElement('span');
+      left.textContent = t.filename;
+      const right = document.createElement('span');
+      if (t.state === 'running') {
+        const mode = t.multiThreaded ? `${t.activeWorkers}/${t.concurrency} 线程 · 分片 ${t.completedChunks}/${t.totalChunks}` : '单流';
+        const eta = t.etaSeconds ? ` · 剩余 ${t.etaSeconds}s` : '';
+        right.textContent = `${t.percent}% · ${fmtBytes(t.downloadedBytes)} / ${fmtBytes(t.totalBytes)} · ${fmtBytes(t.speedBps)}/s · ${mode}${eta}`;
+      } else if (t.state === 'done') {
+        right.className = 'ok';
+        right.textContent = `下载完成 · ${fmtBytes(t.downloadedBytes)} · 平均 ${fmtBytes(t.speedBps)}/s`;
+      } else {
+        right.className = 'fail';
+        right.textContent = t.state === 'cancelled' ? '已取消' : `失败：${t.error}`;
+      }
+      top.append(left, right);
+
+      const bar = document.createElement('div');
+      bar.className = 'inline-dl-bar';
+      const fill = document.createElement('div');
+      fill.className = 'inline-dl-fill' + (t.state === 'error' || t.state === 'cancelled' ? ' err' : '');
+      fill.style.width = `${t.state === 'done' ? 100 : t.percent}%`;
+      bar.append(fill);
+
+      const foot = document.createElement('div');
+      foot.className = 'inline-dl-foot';
+      const loc = document.createElement('span');
+      loc.textContent = t.filePath || t.dir;
+      foot.append(loc);
+
+      if (t.state === 'running') {
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.textContent = '取消';
+        cancelBtn.onclick = () =>
+          fetch(`/api/downloads/${taskId}/cancel`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+        foot.append(cancelBtn);
+      } else if (t.state === 'done') {
+        const revealBtn = document.createElement('button');
+        revealBtn.type = 'button';
+        revealBtn.textContent = '在文件夹中显示';
+        revealBtn.onclick = () =>
+          fetch(`/api/downloads/${taskId}/reveal`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+        foot.append(revealBtn);
+      }
+
+      box.append(top, bar, foot);
+      if (t.state !== 'running') break;
+      await new Promise((res) => setTimeout(res, 350));
+    }
+  } catch (err) {
+    box.className = 'inline-dl fail';
+    box.textContent = '下载失败：' + err.message;
+  } finally {
+    triggerBtn.disabled = false;
+  }
+}
+
+async function checkChrome() {
+  const cdpUrl = $('cdp-url').value.trim();
+  if (cdpUrl) localStorage.setItem(STORAGE_KEY, cdpUrl);
+  $('chrome-status').textContent = '正在检测…';
+  try {
+    const r = await fetch('/api/chrome/status?cdp_url=' + encodeURIComponent(cdpUrl));
+    const data = await r.json();
+    $('chrome-status').textContent = data.message;
+    $('chrome-status').className = data.connected ? 'ok' : 'fail';
+    $('chrome-tip').hidden = Boolean(data.connected);
+    $('stop-managed').hidden = !Boolean(data.managed?.running);
+  } catch {
+    $('chrome-status').textContent = '本地服务未连接';
+    $('chrome-status').className = 'fail';
+  }
+}
+
+function renderVideoCard(jobId, itemIdx, data) {
+  const card = document.createElement('article');
+  card.className = 'card';
+
+  const h2 = document.createElement('h2');
+  h2.textContent = data.title || '抖音视频';
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  const accountText = data.login_verified ? `已复用账号：${data.login_nickname || '已登录'}` : '未登录状态';
+  meta.textContent = `${data.author} · 作品 ${data.video_id} · ${accountText} · ${data.source} · ${data.resolved_at}`;
+
+  const scroll = document.createElement('div');
+  scroll.className = 'scroll';
+  const table = document.createElement('table');
+  table.innerHTML = '<thead><tr><th>版本 / 分辨率</th><th>码率</th><th>文件大小</th><th>编码</th><th>探测状态</th></tr></thead>';
+  const tbody = document.createElement('tbody');
+
+  const shown = [{ kind: 'highest', track: data.highest }];
+  if (data.original?.available) shown.push({ kind: 'original', track: data.original.track });
+
+  for (const { kind, track } of shown) {
+    const isRec = data.recommended === kind;
+    const tr = document.createElement('tr');
+    if (isRec) tr.className = 'recommended';
+
+    const q = cell(tr, '');
+    const label = document.createElement('strong');
+    label.textContent = track.label;
+    q.append(label);
+    if (isRec) {
+      const pill = document.createElement('span');
+      pill.className = 'pill';
+      pill.textContent = '推荐下载';
+      q.append(pill);
+    }
+    q.append(
+      document.createElement('br'),
+      document.createTextNode(track.width && track.height ? `${track.width} × ${track.height}` : '分辨率待测')
+    );
+
+    cell(tr, track.bitrate ? `${(track.bitrate / 1e6).toFixed(2)} Mbps${track.bitrate_estimated ? '（估算）' : ''}` : '未知');
+    cell(tr, track.size_bytes ? `${(track.size_bytes / 1048576).toFixed(2)} MB` : '未知');
+    cell(tr, track.codec || '未知');
+    const p = track.probe;
+    const st = cell(tr, p?.ok ? `有效 · HTTP ${p.status}` : `未通过 · ${p?.status || p?.error || '未知'}`);
+    st.className = p?.ok ? 'ok' : 'fail';
+    tbody.append(tr);
+
+    const ur = document.createElement('tr');
+    ur.className = 'urlrow';
+    const td = cell(ur, '');
+    td.colSpan = 5;
+    const urls = document.createElement('div');
+    urls.className = 'urls';
+    track.urls.forEach((url, i) => {
+      const row = document.createElement('div');
+      row.className = 'urlitem';
+      const a = document.createElement('a');
+      a.className = 'link';
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = `地址 ${i + 1} · ${new URL(url).hostname} · ${url}`;
+      a.title = url;
+      row.append(a);
+      if (i === 0) {
+        const turbo = document.createElement('button');
+        turbo.type = 'button';
+        turbo.className = 'dl' + (isRec ? ' rec' : '');
+        turbo.textContent = isRec ? '极速下载推荐 MP4' : '极速下载 MP4';
+        turbo.onclick = () => runInlineDownload({ jobId, itemIndex: itemIdx, kind }, td, turbo);
+        row.append(turbo);
+      }
+      row.append(makeCopyBtn(url));
+      urls.append(row);
+    });
+    td.append(urls);
+    tbody.append(ur);
+  }
+
+  table.append(tbody);
+  scroll.append(table);
+
+  const note = document.createElement('p');
+  note.textContent =
+    (data.original?.message || '') +
+    (data.original?.size_ratio ? ` 相对最高画质体积：${data.original.size_ratio} 倍。` : '') +
+    ' ' +
+    data.note;
+
+  const details = document.createElement('details');
+  details.innerHTML = '<summary>解析详情与探测日志</summary>';
+  const pre = document.createElement('pre');
+  pre.textContent = (data.trace || []).join('\n') + '\n' + JSON.stringify(data.original?.attempts || [], null, 2);
+  details.append(pre);
+
+  card.append(h2, meta, scroll, note, details);
+  return card;
+}
+
+function renderImagesCard(jobId, itemIdx, data) {
+  const card = document.createElement('article');
+  card.className = 'card';
+
+  const h2 = document.createElement('h2');
+  h2.textContent = `[图文 · ${data.images.length} 张] ${data.title || '抖音图文'}`;
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  const accountText = data.login_verified ? `已复用账号：${data.login_nickname || '已登录'}` : '未登录状态';
+  meta.textContent = `${data.author} · 作品 ${data.video_id} · ${accountText} · ${data.source} · ${data.resolved_at}`;
+
+  const dlHost = document.createElement('div');
+  const gallery = document.createElement('div');
+  gallery.className = 'gallery';
+  data.images.forEach((img, idx) => {
+    const box = document.createElement('div');
+    box.className = 'imgcard';
+    const preview = document.createElement('img');
+    preview.src = img.urls[0];
+    preview.loading = 'lazy';
+    preview.referrerPolicy = 'no-referrer';
+    const info = document.createElement('div');
+    info.className = 'imgmeta';
+    info.textContent = `第 ${idx + 1} 张` + (img.width && img.height ? ` · ${img.width} × ${img.height}` : '');
+    const acts = document.createElement('div');
+    acts.className = 'imgactions';
+    const dl = document.createElement('button');
+    dl.type = 'button';
+    dl.className = 'dl';
+    dl.textContent = '下载原图';
+    dl.onclick = () => runInlineDownload({ jobId, itemIndex: itemIdx, kind: 'image', imgIndex: idx }, dlHost, dl);
+    acts.append(dl, makeCopyBtn(img.urls[0]));
+    box.append(preview, info, acts);
+    gallery.append(box);
+  });
+
+  card.append(h2, meta, gallery, dlHost);
+  if (data.music_url) {
+    const p = document.createElement('p');
+    const dlMusic = document.createElement('button');
+    dlMusic.type = 'button';
+    dlMusic.textContent = '极速下载配乐音频';
+    dlMusic.onclick = () => runInlineDownload({ jobId, itemIndex: itemIdx, kind: 'music' }, dlHost, dlMusic);
+    p.append('配乐：', dlMusic);
+    card.append(p);
+  }
+  return card;
+}
+
+function renderJob(job) {
+  lastJob = job;
+  if (!job.items || !job.items.length) return;
+  $('results-wrap').hidden = false;
+  $('results').replaceChildren();
+  job.items.forEach((entry, idx) => {
+    if (!entry.ok) {
+      const card = document.createElement('article');
+      card.className = 'card error';
+      const h2 = document.createElement('h2');
+      h2.textContent = `解析失败：${entry.input}`;
+      const p = document.createElement('p');
+      p.className = 'fail';
+      p.textContent = entry.error;
+      card.append(h2, p);
+      $('results').append(card);
+      return;
+    }
+    const card =
+      entry.data.kind === 'images'
+        ? renderImagesCard(job.id, idx, entry.data)
+        : renderVideoCard(job.id, idx, entry.data);
+    $('results').append(card);
+  });
+}
+
+$('check-chrome').onclick = checkChrome;
+
+$('launch-managed').onclick = async () => {
+  $('launch-managed').disabled = true;
+  $('chrome-status').textContent = '正在启动独立 Chrome 窗口（首次使用可在弹出的窗口里登录抖音）…';
+  try {
+    const r = await fetch('/api/chrome/launch-managed', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    const data = await r.json();
+    if (!r.ok || !data.ok) throw new Error(data.error || '启动失败');
+    $('cdp-url').value = data.cdpUrl;
+    localStorage.setItem(STORAGE_KEY, data.cdpUrl);
+    await checkChrome();
+  } catch (err) {
+    $('chrome-status').textContent = '启动独立窗口失败：' + err.message;
+    $('chrome-status').className = 'fail';
+  } finally {
+    $('launch-managed').disabled = false;
+  }
+};
+
+$('stop-managed').onclick = async () => {
+  await fetch('/api/chrome/stop-managed', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+  $('cdp-url').value = 'http://127.0.0.1:9222';
+  localStorage.setItem(STORAGE_KEY, 'http://127.0.0.1:9222');
+  await checkChrome();
+};
+
+$('export-json').onclick = () => {
+  if (!lastJob) return;
+  const blob = new Blob([JSON.stringify(lastJob.items, null, 2)], { type: 'application/json' });
+  const u = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = u;
+  a.download = `douyin-links-${Date.now()}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 1000);
+};
+
+checkChrome();
+
+$('form').onsubmit = async (e) => {
+  e.preventDefault();
+  $('submit').disabled = true;
+  $('results-wrap').hidden = true;
+  $('results').replaceChildren();
+  $('status').textContent = '准备解析…';
+  const cdpUrl = $('cdp-url').value.trim();
+  if (cdpUrl) localStorage.setItem(STORAGE_KEY, cdpUrl);
+  try {
+    const r = await fetch('/api/parse', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        input: $('input').value,
+        cdp_url: cdpUrl,
+        foreground: $('foreground').checked,
+      }),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || '提交失败');
+    const jobId = data.job_id;
+    let renderedCount = 0;
+    while (true) {
+      await new Promise((res) => setTimeout(res, 650));
+      const poll = await fetch('/api/jobs/' + jobId);
+      const job = await poll.json();
+      if (!poll.ok) throw new Error(job.error || '查询失败');
+      $('status').textContent = job.message;
+      if (job.items && job.items.length !== renderedCount) {
+        renderedCount = job.items.length;
+        renderJob(job);
+      }
+      if (job.state === 'done') {
+        renderJob(job);
+        checkChrome();
+        break;
+      }
+      if (job.state === 'error') {
+        renderJob(job);
+        throw new Error(job.message);
+      }
+    }
+  } catch (err) {
+    $('status').textContent = '解析未完成：' + err.message;
+  } finally {
+    $('submit').disabled = false;
+  }
+};
+</script>
+</html>

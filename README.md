@@ -7,6 +7,7 @@
 | 工具 | 说明 | 目录 |
 | :--- | :--- | :--- |
 | **Beam** | Apple Liquid Glass 风格局域网传输助手（手机 ↔ 电脑互传文字、原图、大文件，支持一键打包为 macOS 图标应用） | [`beam/`](./beam) |
+| **Douyin Node CDP** | 纯 Node.js（零依赖）抖音最高画质 / 原片探测 & 图文原图解析下载器，复用本机 Chrome 登录态，内置 8 线程 IDM 分片加速引擎 | [`douyin-node-cdp/`](./douyin-node-cdp) |
 
 ## 使用方式
 
